@@ -228,7 +228,7 @@
               Mappa Stellare dell'Impero di Dune
             </h1>
             <span class="px-2 py-0.5 rounded-full border border-amberGuild/60 bg-amberDim font-mono text-[10px] font-semibold tracking-wider text-amberGuild">
-              v2.1
+              v2.2
             </span>
           </div>
           <p class="font-mono text-[10px] tracking-[0.14em] text-amberGuild/90 uppercase">
@@ -1440,13 +1440,23 @@
      * REGISTRO PANORAMI PLANETARI EQUIRETTANGOLARI (360° x 180°)
      * Predisposto per ospitare un numero variabile di siti di atterraggio per ciascun pianeta
      * nella sottocartella img/ (es. img/arrakis01.jpg, img/arrakis02.jpg, ...).
+     * Parametri opzionali per singolo panorama:
+     * - seamShift: spostamento ciclico orizzontale (0.0..1.0 della larghezza, oppure valore > 1 in pixel)
+     * - seamBlendWidth: larghezza della zona di fusione wrap-around (0.0..0.25 della larghezza, oppure in pixel)
+     * - seamBlurPx: raggio blur localizzato sulla linea di giunzione (0 = automatico/leggero)
      */
+    const DEFAULT_SEAM_CORRECTION = {
+      seamShift: 0.0,
+      seamBlendWidth: 0.06,
+      seamBlurPx: 1.5
+    };
+
     const PLANET_PANORAMAS = {
       arrakis: [
-        { file: 'img/arrakis01.jpg', label: 'Deserto Profondo — Bacino di Arrakeen' },
-        { file: 'img/arrakis02.jpg', label: 'Grande Erg — Creste di Sietch Tabr' },
-        { file: 'img/arrakis03.jpg', label: 'Muro Scudo — Bastione Settentrionale' },
-        { file: 'img/arrakis04.jpg', label: 'Distese della Spezia — Deserto Equatoriale' }
+        { file: 'img/arrakis01.jpg', label: 'Deserto Profondo — Bacino di Arrakeen', seamShift: 0.0, seamBlendWidth: 0.06, seamBlurPx: 1.5 },
+        { file: 'img/arrakis02.jpg', label: 'Grande Erg — Creste di Sietch Tabr', seamShift: 0.0, seamBlendWidth: 0.06, seamBlurPx: 1.5 },
+        { file: 'img/arrakis03.jpg', label: 'Muro Scudo — Bastione Settentrionale', seamShift: 0.0, seamBlendWidth: 0.06, seamBlurPx: 1.5 },
+        { file: 'img/arrakis04.jpg', label: 'Distese della Spezia — Deserto Equatoriale', seamShift: 0.0, seamBlendWidth: 0.06, seamBlurPx: 1.5 }
       ]
     };
 
@@ -3719,11 +3729,167 @@
 
       getPanoramasForSystem(sysId) {
         if (PLANET_PANORAMAS[sysId] && PLANET_PANORAMAS[sysId].length > 0) {
-          return PLANET_PANORAMAS[sysId];
+          return PLANET_PANORAMAS[sysId].map(item => ({
+            ...DEFAULT_SEAM_CORRECTION,
+            ...item
+          }));
         }
         const sys = STAR_SYSTEMS_MAP.get(sysId);
         const cleanName = sys ? sys.planet.split(' (')[0].split(' [')[0] : sysId;
-        return [{ file: `img/${sysId}01.jpg`, label: `${cleanName} — Settore di Atterraggio 01` }];
+        return [{
+          file: `img/${sysId}01.jpg`,
+          label: `${cleanName} — Settore di Atterraggio 01`,
+          ...DEFAULT_SEAM_CORRECTION
+        }];
+      }
+
+      /**
+       * Correzione automatica non distruttiva delle giunzioni orizzontali dei panorami equirettangolari:
+       * 1. Applica uno spostamento ciclico orizzontale configurabile (seamShift) mantenendo dimensioni e rapporto 2:1.
+       * 2. Esegue un wrap-around feather blending simmetrico tra i margini sinistro e destro su seamBlendWidth,
+       *    garantendo che il bordo x = 0 e il bordo x = width - 1 coincidano perfettamente.
+       * 3. Applica una micro-fusione localizzata (seamBlurPx) strettamente confinante con la linea di giunzione
+       *    per eliminare discontinuità residue senza perdita di dettaglio né immagini fantasma.
+       */
+      processEquirectangularSeam(sourceImage, panoConfig = {}) {
+        const width = sourceImage.naturalWidth || sourceImage.videoWidth || sourceImage.width;
+        const height = sourceImage.naturalHeight || sourceImage.videoHeight || sourceImage.height;
+        if (!width || !height || width < 16) return null;
+
+        const rawShift = Number.isFinite(panoConfig.seamShift) ? panoConfig.seamShift : DEFAULT_SEAM_CORRECTION.seamShift;
+        const shiftPx = Math.abs(rawShift) <= 1.0
+          ? Math.round(rawShift * width)
+          : Math.round(rawShift);
+        const normShift = ((shiftPx % width) + width) % width;
+
+        const rawBlend = Number.isFinite(panoConfig.seamBlendWidth)
+          ? panoConfig.seamBlendWidth
+          : DEFAULT_SEAM_CORRECTION.seamBlendWidth;
+        const maxBlend = Math.floor(width * 0.25);
+        const blendPx = Math.max(
+          0,
+          Math.min(
+            maxBlend,
+            rawBlend <= 1.0 ? Math.round(rawBlend * width) : Math.round(rawBlend)
+          )
+        );
+
+        const blurPx = Number.isFinite(panoConfig.seamBlurPx)
+          ? Math.max(0, Math.min(6, panoConfig.seamBlurPx))
+          : DEFAULT_SEAM_CORRECTION.seamBlurPx;
+
+        // Passo 1: Canvas con spostamento ciclico orizzontale (preserva esatte dimensioni e rapporto 2:1)
+        const shiftedCanvas = document.createElement('canvas');
+        shiftedCanvas.width = width;
+        shiftedCanvas.height = height;
+        const shiftedCtx = shiftedCanvas.getContext('2d', { willReadFrequently: true });
+
+        if (normShift === 0) {
+          shiftedCtx.drawImage(sourceImage, 0, 0, width, height);
+        } else {
+          const rightPartWidth = width - normShift;
+          shiftedCtx.drawImage(sourceImage, normShift, 0, rightPartWidth, height, 0, 0, rightPartWidth, height);
+          shiftedCtx.drawImage(sourceImage, 0, 0, normShift, height, rightPartWidth, 0, normShift, height);
+        }
+
+        if (blendPx < 2) {
+          const tex = new THREE.CanvasTexture(shiftedCanvas);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          return tex;
+        }
+
+        // Passo 2: Wrap-around feather blending ciclico tra margine sinistro [0..blendPx) e destro [width-blendPx..width)
+        // Per ogni offset k in [0..blendPx-1]:
+        //   - pixel sinistro xL = k (distanza k dal bordo 0)
+        //   - pixel destro  xR = width - blendPx + k (distanza blendPx - 1 - k dal bordo destro)
+        // Entrambi i lati ricevono una miscela complementare smoothstep così che a k=0 (bordo sinistro) e
+        // k=blendPx-1 (bordo destro) i valori convergeano allo stesso punto medio continuo.
+        const imgData = shiftedCtx.getImageData(0, 0, width, height);
+        const srcData = new Uint8ClampedArray(imgData.data);
+        const dstData = imgData.data;
+
+        const smoothstep = (t) => t * t * (3 - 2 * t);
+
+        for (let y = 0; y < height; y++) {
+          const rowOffset = y * width * 4;
+          for (let k = 0; k < blendPx; k++) {
+            const xL = k;
+            const xR = width - blendPx + k;
+
+            // u va da 0 (bordo estremo) a 1 (interno dell'immagine)
+            const uL = (k + 0.5) / blendPx;
+            const uR = (blendPx - 1 - k + 0.5) / blendPx;
+
+            // Pesi self: 0.5 esatto sul bordo della giunzione, 1.0 all'interno della scena
+            const wSelfL = 0.5 + 0.5 * smoothstep(uL);
+            const wSelfR = 0.5 + 0.5 * smoothstep(uR);
+
+            const idxL = rowOffset + xL * 4;
+            const idxR = rowOffset + xR * 4;
+
+            const rL = srcData[idxL], gL = srcData[idxL + 1], bL = srcData[idxL + 2];
+            const rR = srcData[idxR], gR = srcData[idxR + 1], bR = srcData[idxR + 2];
+
+            dstData[idxL]     = Math.round(rL * wSelfL + rR * (1 - wSelfL));
+            dstData[idxL + 1] = Math.round(gL * wSelfL + gR * (1 - wSelfL));
+            dstData[idxL + 2] = Math.round(bL * wSelfL + bR * (1 - wSelfL));
+
+            dstData[idxR]     = Math.round(rR * wSelfR + rL * (1 - wSelfR));
+            dstData[idxR + 1] = Math.round(gR * wSelfR + gL * (1 - wSelfR));
+            dstData[idxR + 2] = Math.round(bR * wSelfR + bL * (1 - wSelfR));
+          }
+        }
+
+        // Passo 3: Micro-attenuazione localizzata esclusivamente sulla linea di giunzione (x ~ 0 e x ~ width-1)
+        // con kernel gaussiano 1D ciclico orizzontale a decadimento rapido per evitare perdita di dettaglio
+        if (blurPx > 0) {
+          const seamHalfZone = Math.max(2, Math.min(blendPx, Math.ceil(blurPx * 3)));
+          const postBlendData = new Uint8ClampedArray(dstData);
+          const sigma = Math.max(0.6, blurPx);
+          const radius = Math.ceil(sigma * 2);
+          const weights = [];
+          let weightSum = 0;
+          for (let dx = -radius; dx <= radius; dx++) {
+            const w = Math.exp(-(dx * dx) / (2 * sigma * sigma));
+            weights.push(w);
+            weightSum += w;
+          }
+          for (let i = 0; i < weights.length; i++) weights[i] /= weightSum;
+
+          for (let y = 0; y < height; y++) {
+            const rowOffset = y * width * 4;
+            for (let d = 0; d < seamHalfZone; d++) {
+              const falloff = 1.0 - smoothstep(d / seamHalfZone);
+              if (falloff <= 0.01) continue;
+
+              const targets = [d, width - 1 - d];
+              for (let tIdx = 0; tIdx < targets.length; tIdx++) {
+                const tx = targets[tIdx];
+                let accR = 0, accG = 0, accB = 0;
+                for (let dx = -radius; dx <= radius; dx++) {
+                  const sx = ((tx + dx) % width + width) % width;
+                  const sIdx = rowOffset + sx * 4;
+                  const w = weights[dx + radius];
+                  accR += postBlendData[sIdx] * w;
+                  accG += postBlendData[sIdx + 1] * w;
+                  accB += postBlendData[sIdx + 2] * w;
+                }
+                const dIdx = rowOffset + tx * 4;
+                dstData[dIdx]     = Math.round(postBlendData[dIdx] * (1 - falloff) + accR * falloff);
+                dstData[dIdx + 1] = Math.round(postBlendData[dIdx + 1] * (1 - falloff) + accG * falloff);
+                dstData[dIdx + 2] = Math.round(postBlendData[dIdx + 2] * (1 - falloff) + accB * falloff);
+              }
+            }
+          }
+        }
+
+        shiftedCtx.putImageData(imgData, 0, 0);
+
+        const correctedTex = new THREE.CanvasTexture(shiftedCanvas);
+        correctedTex.wrapS = THREE.RepeatWrapping;
+        correctedTex.wrapT = THREE.ClampToEdgeWrapping;
+        return correctedTex;
       }
 
       updateSurfacePanoramaNavUI(sysId) {
@@ -3896,12 +4062,28 @@
         this.surfaceTextureLoader.load(
           entry.file,
           (loadedTex) => {
-            swapTextureWithOptionalFade(loadedTex);
+            const processedTex = loadedTex.image
+              ? this.processEquirectangularSeam(loadedTex.image, entry)
+              : null;
+            if (processedTex) {
+              loadedTex.dispose();
+              swapTextureWithOptionalFade(processedTex);
+            } else {
+              swapTextureWithOptionalFade(loadedTex);
+            }
           },
           undefined,
           () => {
             const fallbackTex = this.createFallbackEquirectangularTexture(sys);
-            swapTextureWithOptionalFade(fallbackTex);
+            const processedFallback = fallbackTex.image
+              ? this.processEquirectangularSeam(fallbackTex.image, entry)
+              : null;
+            if (processedFallback) {
+              fallbackTex.dispose();
+              swapTextureWithOptionalFade(processedFallback);
+            } else {
+              swapTextureWithOptionalFade(fallbackTex);
+            }
           }
         );
       }
