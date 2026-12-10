@@ -1,5 +1,12 @@
 # Mappa Stellare dell'Impero di Dune — Gilda Spaziale
 
+![Version](https://img.shields.io/badge/version-1.2-E29A3B?style=flat-square)
+![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)
+![Three.js](https://img.shields.io/badge/Three.js-r128-000000?style=flat-square)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38BDF8?style=flat-square)
+![Yale BSC](https://img.shields.io/badge/Catalog-Yale_Bright_Star_Catalogue-10B981?style=flat-square)
+![Web Audio API](https://img.shields.io/badge/Audio-Web_Audio_API-64748B?style=flat-square)
+
 Applicazione web interattiva in 3D che simula la plancia di navigazione di un incrociatore Heighliner della Gilda Spaziale nell'universo di **Dune** (Anno 10191 A.G.). La mappa rappresenta in scala astronomica tutti i principali sistemi planetari citati nel ciclo di Frank Herbert, la Vecchia Terra (Sistema Solare), le stelle di riferimento principali, oltre 135 astri reali del **Yale Bright Star Catalogue (HR / BSC)** e la struttura completa della **Via Lattea**.
 
 [Puoi usarla qui](https://tagtthespellcaster.github.io/DuneMap/)
