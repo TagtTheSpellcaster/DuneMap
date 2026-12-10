@@ -260,7 +260,7 @@
         <button id="toggle-labels" class="px-2 py-1 rounded border border-amberGuild/60 bg-amberDim text-amberGuild transition uppercase" data-active="true">
           Etichette
         </button>
-        <button id="toggle-planets" class="px-2 py-1 rounded border border-cyanHoltzman/60 bg-cyanDim text-cyanHoltzman transition uppercase" data-active="true" title="Mostra o nascondi le etichette dei pianeti in orbita quando sei in prossimità del sistema">
+        <button id="toggle-planets" class="px-2 py-1 rounded border border-cyanHoltzman/60 bg-cyanDim text-cyanHoltzman transition uppercase" data-active="true" title="Mostra o nasconde le etichette dei pianeti in orbita quando sei in prossimità del sistema">
           Pianeti
         </button>
       </div>
@@ -572,6 +572,21 @@
   <div id="hud-toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-300">
     <div class="bg-panelSolid border border-amberGuild px-4 py-2 rounded shadow-xl font-mono text-xs text-amberGuild tracking-wider uppercase">
       <span id="hud-toast-text">SISTEMA RAGGIUNTO</span>
+    </div>
+  </div>
+
+  <!-- BARRA DISCRETA NAVIGAZIONE CICLICA PANORAMI SUPERFICIE -->
+  <div id="surface-pano-nav" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 hidden pointer-events-auto">
+    <div class="bg-panel/90 backdrop-blur-md border border-borderTech rounded px-2.5 py-1.5 shadow-xl flex items-center gap-2.5 font-mono text-[11px]">
+      <button id="btn-prev-pano" class="px-2.5 py-1 rounded border border-slate-600/80 bg-slate-900/70 text-slate-200 hover:border-amberGuild hover:text-amberGuild active:scale-95 transition uppercase tracking-wider" title="Scena precedente">
+        &lsaquo; Scena precedente
+      </button>
+      <span id="surface-pano-counter" class="px-2 text-amberGuild font-semibold tracking-[0.14em] whitespace-nowrap">
+        SCENA 1 / 4
+      </span>
+      <button id="btn-next-pano" class="px-2.5 py-1 rounded border border-slate-600/80 bg-slate-900/70 text-slate-200 hover:border-amberGuild hover:text-amberGuild active:scale-95 transition uppercase tracking-wider" title="Scena successiva">
+        Scena successiva &rsaquo;
+      </button>
     </div>
   </div>
 
@@ -1410,12 +1425,15 @@
 
     /**
      * REGISTRO PANORAMI PLANETARI EQUIRETTANGOLARI (360° x 180°)
-     * Predisposto per ospitare più siti di atterraggio per ciascun pianeta
-     * (es. arrakis01.jpg, arrakis02.jpg, caladan01.jpg, ecc. nella root del repository).
+     * Predisposto per ospitare un numero variabile di siti di atterraggio per ciascun pianeta
+     * nella sottocartella img/ (es. img/arrakis01.jpg, img/arrakis02.jpg, ...).
      */
     const PLANET_PANORAMAS = {
       arrakis: [
-        { file: 'arrakis01.jpg', label: 'Deserto Profondo — Bacino di Arrakeen' }
+        { file: 'img/arrakis01.jpg', label: 'Deserto Profondo — Bacino di Arrakeen' },
+        { file: 'img/arrakis02.jpg', label: 'Grande Erg — Creste di Sietch Tabr' },
+        { file: 'img/arrakis03.jpg', label: 'Muro Scudo — Bastione Settentrionale' },
+        { file: 'img/arrakis04.jpg', label: 'Distese della Spezia — Deserto Equatoriale' }
       ]
     };
 
@@ -2258,6 +2276,7 @@
         this.landingStartRadius = 2.35;
         this.isSurfaceView = false;
         this.currentPanoramaIndex = 0;
+        this.panoFadeAnimationId = null;
         this.surfaceYaw = 0;
         this.surfacePitch = 0;
         this.desiredSurfaceYaw = 0;
@@ -2827,6 +2846,8 @@
         const surfMat = new THREE.MeshBasicMaterial({
           color: 0xFFFFFF,
           side: THREE.FrontSide,
+          transparent: true,
+          opacity: 1,
           depthWrite: false
         });
         this.surfaceSphereMesh = new THREE.Mesh(surfGeo, surfMat);
@@ -3511,7 +3532,37 @@
         }
         const sys = STAR_SYSTEMS_MAP.get(sysId);
         const cleanName = sys ? sys.planet.split(' (')[0].split(' [')[0] : sysId;
-        return [{ file: `${sysId}01.jpg`, label: `${cleanName} — Settore di Atterraggio 01` }];
+        return [{ file: `img/${sysId}01.jpg`, label: `${cleanName} — Settore di Atterraggio 01` }];
+      }
+
+      updateSurfacePanoramaNavUI(sysId) {
+        const navEl = document.getElementById('surface-pano-nav');
+        const counterEl = document.getElementById('surface-pano-counter');
+        if (!navEl || !counterEl) return;
+
+        if (!this.isSurfaceView) {
+          navEl.classList.add('hidden');
+          return;
+        }
+
+        const panoramas = this.getPanoramasForSystem(sysId || this.currentSystemId);
+        const total = panoramas.length;
+        const current = Math.min(total, Math.max(1, this.currentPanoramaIndex + 1));
+        counterEl.textContent = `SCENA ${current} / ${total}`;
+        navEl.classList.remove('hidden');
+      }
+
+      cycleSurfacePanorama(delta) {
+        if (!this.isSurfaceView) return;
+        const curSys = STAR_SYSTEMS_MAP.get(this.currentSystemId);
+        if (!curSys) return;
+
+        const panoramas = this.getPanoramasForSystem(curSys.id);
+        const total = panoramas.length;
+        if (total === 0) return;
+
+        const nextIdx = ((this.currentPanoramaIndex + delta) % total + total) % total;
+        this.loadPlanetSurfacePanorama(curSys, nextIdx, total > 1);
       }
 
       createFallbackEquirectangularTexture(sys) {
@@ -3520,74 +3571,144 @@
         const perm = this.planetFactory.buildPermutation(seed);
         const w = 1024;
         const h = 512;
+
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
 
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.54);
         const atmoCol = new THREE.Color(profile.atmoColor);
-        const rSky = Math.round(atmoCol.r * 255);
-        const gSky = Math.round(atmoCol.g * 255);
-        const bSky = Math.round(atmoCol.b * 255);
-        skyGrad.addColorStop(0, `rgb(${Math.round(rSky * 0.28)}, ${Math.round(gSky * 0.32)}, ${Math.round(bSky * 0.42)})`);
-        skyGrad.addColorStop(0.75, `rgb(${Math.round(rSky * 0.72)}, ${Math.round(gSky * 0.72)}, ${Math.round(bSky * 0.72)})`);
-        skyGrad.addColorStop(1, `rgb(${Math.min(255, rSky + 35)}, ${Math.min(255, gSky + 30)}, ${Math.min(255, bSky + 20)})`);
+        const skyTop = `rgb(${Math.round(atmoCol.r * 65)}, ${Math.round(atmoCol.g * 75)}, ${Math.round(atmoCol.b * 95)})`;
+        const skyHorizon = `rgb(${Math.min(255, Math.round(atmoCol.r * 210 + 30))}, ${Math.min(255, Math.round(atmoCol.g * 200 + 30))}, ${Math.min(255, Math.round(atmoCol.b * 190 + 30))})`;
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.56);
+        skyGrad.addColorStop(0.0, skyTop);
+        skyGrad.addColorStop(0.75, skyHorizon);
+        skyGrad.addColorStop(1.0, skyHorizon);
         ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, w, h * 0.55);
+        ctx.fillRect(0, 0, w, h);
 
-        const groundGrad = ctx.createLinearGradient(0, h * 0.5, 0, h);
-        groundGrad.addColorStop(0, `rgb(${profile.midland[0]}, ${profile.midland[1]}, ${profile.midland[2]})`);
-        groundGrad.addColorStop(1, `rgb(${profile.lowland[0]}, ${profile.lowland[1]}, ${profile.lowland[2]})`);
-        ctx.fillStyle = groundGrad;
-        ctx.fillRect(0, h * 0.5, w, h * 0.5);
+        // Disco solare in cielo
+        const starCol = new THREE.Color(sys.color || 0xFFF8E7);
+        const sunX = w * 0.28;
+        const sunY = h * 0.28;
+        const sunGlow = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, 95);
+        sunGlow.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+        sunGlow.addColorStop(0.18, `rgba(${Math.round(starCol.r * 255)}, ${Math.round(starCol.g * 255)}, ${Math.round(starCol.b * 255)}, 0.85)`);
+        sunGlow.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+        ctx.fillStyle = sunGlow;
+        ctx.fillRect(0, 0, w, h * 0.6);
 
-        // Profilo montuoso continuo a 360° (senza cuciture)
-        ctx.fillStyle = `rgba(${profile.highland[0]}, ${profile.highland[1]}, ${profile.highland[2]}, 0.85)`;
+        // Catene montuose lontane sull'orizzonte (seamless a 360°)
+        const highCol = profile.highland || [140, 110, 80];
+        ctx.fillStyle = `rgba(${Math.round(highCol[0] * 0.78)}, ${Math.round(highCol[1] * 0.78)}, ${Math.round(highCol[2] * 0.78)}, 0.85)`;
         ctx.beginPath();
-        ctx.moveTo(0, h * 0.54);
+        ctx.moveTo(0, h);
         for (let x = 0; x <= w; x += 4) {
           const ang = (x / w) * Math.PI * 2;
-          const nx = Math.cos(ang) * 2.2;
-          const nz = Math.sin(ang) * 2.2;
-          const ridge = this.planetFactory.ridgedFbm3D(nx, 1.3, nz, perm, 4);
-          const y = h * 0.51 - ridge * (h * 0.09);
-          ctx.lineTo(x, y);
+          const n = this.planetFactory.fbm3D(Math.cos(ang) * 2.2, 0.5, Math.sin(ang) * 2.2, perm, 4);
+          const ridgeY = h * 0.51 - n * 48;
+          ctx.lineTo(x, ridgeY);
         }
-        ctx.lineTo(w, h * 0.58);
-        ctx.lineTo(0, h * 0.58);
+        ctx.lineTo(w, h);
         ctx.closePath();
         ctx.fill();
 
-        const tex = new THREE.CanvasTexture(canvas);
-        return tex;
+        // Terreno o distesa oceanica in primo piano
+        const groundBase = profile.seaLevel > 0.65 ? profile.oceanShallow : profile.midland;
+        const groundLow = profile.seaLevel > 0.65 ? profile.oceanDeep : profile.lowland;
+        const groundGrad = ctx.createLinearGradient(0, h * 0.50, 0, h);
+        groundGrad.addColorStop(0.0, `rgb(${groundBase[0]}, ${groundBase[1]}, ${groundBase[2]})`);
+        groundGrad.addColorStop(1.0, `rgb(${groundLow[0]}, ${groundLow[1]}, ${groundLow[2]})`);
+        ctx.fillStyle = groundGrad;
+        ctx.fillRect(0, h * 0.51, w, h * 0.49);
+
+        // Increspature/dune in primo piano
+        ctx.fillStyle = `rgba(${Math.min(255, groundBase[0] + 24)}, ${Math.min(255, groundBase[1] + 20)}, ${Math.min(255, groundBase[2] + 16)}, 0.35)`;
+        for (let row = 0; row < 14; row++) {
+          const baseY = h * (0.53 + row * 0.034);
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 6) {
+            const ang = (x / w) * Math.PI * 2;
+            const wave = this.planetFactory.noise3D(Math.cos(ang) * 3.5, row * 0.7, Math.sin(ang) * 3.5, perm);
+            ctx.lineTo(x, baseY + wave * (4 + row * 0.9));
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        return new THREE.CanvasTexture(canvas);
       }
 
-      loadPlanetSurfacePanorama(sys, panoIdx = 0) {
+      loadPlanetSurfacePanorama(sys, panoIdx = 0, withFade = false) {
         const panoramas = this.getPanoramasForSystem(sys.id);
         const safeIdx = ((panoIdx % panoramas.length) + panoramas.length) % panoramas.length;
         this.currentPanoramaIndex = safeIdx;
+        this.updateSurfacePanoramaNavUI(sys.id);
         const entry = panoramas[safeIdx];
 
-        const applyTexture = (tex) => {
+        const swapTextureWithOptionalFade = (tex) => {
           tex.minFilter = THREE.LinearFilter;
           tex.magFilter = THREE.LinearFilter;
-          if (this.surfaceSphereMesh.material.map) {
-            this.surfaceSphereMesh.material.map.dispose();
+
+          const commitTexture = () => {
+            if (this.surfaceSphereMesh.material.map) {
+              this.surfaceSphereMesh.material.map.dispose();
+            }
+            this.surfaceSphereMesh.material.map = tex;
+            this.surfaceSphereMesh.material.needsUpdate = true;
+          };
+
+          if (!withFade || !this.isSurfaceView) {
+            commitTexture();
+            this.surfaceSphereMesh.material.opacity = 1;
+            return;
           }
-          this.surfaceSphereMesh.material.map = tex;
-          this.surfaceSphereMesh.material.needsUpdate = true;
+
+          if (this.panoFadeAnimationId) {
+            cancelAnimationFrame(this.panoFadeAnimationId);
+            this.panoFadeAnimationId = null;
+          }
+
+          const halfDuration = 180;
+          const fadeOutStart = performance.now();
+          const startOpacity = this.surfaceSphereMesh.material.opacity;
+
+          const stepFadeOut = (now) => {
+            const t = Math.min(1, (now - fadeOutStart) / halfDuration);
+            this.surfaceSphereMesh.material.opacity = THREE.MathUtils.lerp(startOpacity, 0.12, t);
+            if (t < 1) {
+              this.panoFadeAnimationId = requestAnimationFrame(stepFadeOut);
+            } else {
+              commitTexture();
+              const fadeInStart = performance.now();
+              const stepFadeIn = (nowIn) => {
+                const tIn = Math.min(1, (nowIn - fadeInStart) / halfDuration);
+                this.surfaceSphereMesh.material.opacity = THREE.MathUtils.lerp(0.12, 1.0, tIn);
+                if (tIn < 1) {
+                  this.panoFadeAnimationId = requestAnimationFrame(stepFadeIn);
+                } else {
+                  this.surfaceSphereMesh.material.opacity = 1.0;
+                  this.panoFadeAnimationId = null;
+                }
+              };
+              this.panoFadeAnimationId = requestAnimationFrame(stepFadeIn);
+            }
+          };
+
+          this.panoFadeAnimationId = requestAnimationFrame(stepFadeOut);
         };
 
         this.surfaceTextureLoader.load(
           entry.file,
           (loadedTex) => {
-            applyTexture(loadedTex);
+            swapTextureWithOptionalFade(loadedTex);
           },
           undefined,
           () => {
             const fallbackTex = this.createFallbackEquirectangularTexture(sys);
-            applyTexture(fallbackTex);
+            swapTextureWithOptionalFade(fallbackTex);
           }
         );
       }
@@ -3632,6 +3753,7 @@
         this.scene.fog = null;
 
         this.surfaceSphereMesh.position.set(0, 0, 0);
+        this.surfaceSphereMesh.material.opacity = 1;
         this.surfaceSphereMesh.visible = true;
 
         // Posiziona la telecamera esattamente al centro della sfera
@@ -3652,6 +3774,7 @@
 
         this.updatePlanetOrbitButtonUI();
         this.updateLandButtonState();
+        this.updateSurfacePanoramaNavUI(sys.id);
 
         const cleanName = sys.planet.split(' [')[0].toUpperCase();
         const panoInfo = this.getPanoramasForSystem(sys.id)[this.currentPanoramaIndex];
@@ -3732,6 +3855,7 @@
 
         this.updatePlanetOrbitButtonUI();
         this.updateLandButtonState();
+        this.updateSurfacePanoramaNavUI();
 
         if (curSys) {
           const cleanName = curSys.planet.split(' [')[0].toUpperCase();
@@ -3912,14 +4036,19 @@
           });
         }
 
-        const zoomSlider = document.getElementById('zoom-slider');
-        if (zoomSlider) {
-          zoomSlider.addEventListener('input', (e) => {
-            const val = parseFloat(e.target.value);
-            if (this.isPlanetOrbitView && val > 9.5) {
-              this.setPlanetOrbitMode(false);
-            }
-            this.desiredSpherical.radius = val;
+        const btnPrevPano = document.getElementById('btn-prev-pano');
+        if (btnPrevPano) {
+          btnPrevPano.addEventListener('click', () => {
+            this.audio.playSelectClick();
+            this.cycleSurfacePanorama(-1);
+          });
+        }
+
+        const btnNextPano = document.getElementById('btn-next-pano');
+        if (btnNextPano) {
+          btnNextPano.addEventListener('click', () => {
+            this.audio.playSelectClick();
+            this.cycleSurfacePanorama(1);
           });
         }
 
