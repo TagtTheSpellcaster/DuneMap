@@ -252,6 +252,9 @@
         <button id="toggle-bsc" class="px-2 py-1 rounded border border-cyanHoltzman/60 bg-cyanDim text-cyanHoltzman transition uppercase" data-active="true" title="Mostra o nascondi le stelle del Yale Bright Star Catalogue">
           Catalogo HR
         </button>
+        <button id="toggle-galaxy" class="px-2 py-1 rounded border border-slate-700 bg-slate-900/50 text-slate-500 transition uppercase" data-active="false" title="Mostra o nascondi la struttura della Via Lattea in scala galattica e permette lo zoom-out completo">
+          Galassia
+        </button>
         <button id="toggle-labels" class="px-2 py-1 rounded border border-amberGuild/60 bg-amberDim text-amberGuild transition uppercase" data-active="true">
           Etichette
         </button>
@@ -260,8 +263,12 @@
         </button>
       </div>
 
-      <!-- Audio & Centra Vista -->
+      <!-- Audio, Ambience & Centra Vista -->
       <div class="flex items-center gap-1.5 pl-2 border-l border-borderTech">
+        <button id="toggle-ambience" class="px-2 py-1 rounded border border-slate-700 bg-slate-900/50 text-slate-500 hover:border-cyanHoltzman transition uppercase flex items-center gap-1.5" data-active="false" title="Attiva o disattiva il sottofondo sonoro spaziale (background.mp3)">
+          <span id="ambience-led" class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+          Ambience
+        </button>
         <button id="toggle-audio" class="px-2 py-1 rounded border border-slate-600/80 bg-slate-900/60 text-slate-300 hover:border-amberGuild transition uppercase flex items-center gap-1.5" title="Attiva o disattiva risonanza acustica motore Holtzman">
           <span id="audio-led" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           Audio
@@ -352,7 +359,7 @@
             <span id="hud-system-count">168 RILEVATI</span>
           </div>
           <div class="pt-1">
-            <input id="zoom-slider" type="range" min="15" max="260" value="95" class="w-full" aria-label="Controllo Zoom" />
+            <input id="zoom-slider" type="range" min="15" max="1200" value="95" class="w-full" aria-label="Controllo Zoom" />
           </div>
         </div>
       </div>
@@ -547,7 +554,7 @@
         category: 'DUNE',
         sector: 'SETTORE CANOPUS',
         faction: 'Casa Atreides / Casa Harkonnen / Fremen',
-        bodies: ['Arrakis (Dune)', 'Krelln (Luna di Arrakis)', 'Arvon (Luna di Arrakis)'],
+        bodies: ['Canopus I', 'Canopus II', 'Arrakis (Dune)', 'Krelln (Luna di Arrakis)', 'Arvon (Luna di Arrakis)'],
         description: 'Terzo pianeta di Canopus (HR 2326). Unico mondo arido nell\'universo conosciuto in cui viene prodotta la Spezia Melange dai grandi vermi delle sabbie (Shai-Hulud), risorsa vitale per i Navigatori della Gilda.'
       },
       {
@@ -566,7 +573,7 @@
         category: 'DUNE',
         sector: 'SETTORE PAVONIS',
         faction: 'Casa Atreides',
-        bodies: ['Caladan', 'Harmonthep (Limitrofo)'],
+        bodies: ['Delta Pavonis I', 'Delta Pavonis II', 'Caladan', 'Harmonthep (Limitrofo)'],
         description: 'Terzo pianeta di Delta Pavonis (HR 7665). Mondo oceanico caratterizzato da piogge torrenziali e fertili mari, feudo ancestrale della Casa Atreides per ventisei generazioni prima del trasferimento su Arrakis.'
       },
       {
@@ -642,7 +649,7 @@
         category: 'DUNE',
         sector: 'CONFEDERAZIONE IXIANA',
         faction: 'Casa Vernius / Tecnocrati di Ix',
-        bodies: ['Ix (Nono Pianeta)', 'Mu Bootis B (HR 5734)'],
+        bodies: ['Alkalurops I', 'Alkalurops II', 'Alkalurops III', 'Alkalurops IV', 'Alkalurops V', 'Alkalurops VI', 'Alkalurops VII', 'Alkalurops VIII', 'Ix (Nono Pianeta)', 'Mu Bootis B (HR 5734)'],
         description: 'Nono pianeta del sistema Alkalurops (Mu Bootis, HR 5733). Celebre per le sue immense caverne sotterranee dove i tecnocrati ixiani fabbricano dispositivi meccanici ed elettronici.'
       },
       {
@@ -661,7 +668,7 @@
         category: 'DUNE',
         sector: 'SETTORE ERIDANI',
         faction: 'Casa Richese',
-        bodies: ['Richese (Quarto Pianeta)'],
+        bodies: ['Eridani I', 'Eridani II', 'Eridani III', 'Richese (Quarto Pianeta)'],
         description: 'Quarto pianeta di Epsilon Eridani (HR 1084). Storico rivale industriale di Ix, rinomato per la miniaturizzazione estrema dei componenti, gli specchi orbitali e i generatori di campo.'
       },
       {
@@ -680,7 +687,7 @@
         category: 'DUNE',
         sector: 'SETTORE DELLA SORELLANZA',
         faction: 'Sorellanza Bene Gesserit',
-        bodies: ['Wallach IX (Scuola Madre)'],
+        bodies: ['Laoujin I', 'Laoujin II', 'Laoujin III', 'Laoujin IV', 'Laoujin V', 'Laoujin VI', 'Laoujin VII', 'Laoujin VIII', 'Wallach IX (Scuola Madre)'],
         description: 'Nono pianeta di Laoujin. Sede centrale e Scuola Madre dell\'ordine Bene Gesserit, dove vengono addestrate le Reverende Madri e custoditi gli archivi genealogici del programma Kwisatz Haderach.'
       },
       {
@@ -775,7 +782,7 @@
         category: 'DUNE',
         sector: 'ROTTA ZENSUNNI',
         faction: 'Migranti Zensunni / Impero',
-        bodies: ['Bela Tegeuse (Quinto Pianeta)'],
+        bodies: ['Kuentsing I', 'Kuentsing II', 'Kuentsing III', 'Kuentsing IV', 'Bela Tegeuse (Quinto Pianeta)'],
         description: 'Quinto pianeta di Kuentsing. Tappa fondamentale nella lunga migrazione storica dei vagabondi Zensunni prima del loro esodo forzato verso Rossak e infine Arrakis.'
       },
       {
@@ -851,7 +858,7 @@
         category: 'DUNE',
         sector: 'SETTORE ALANGUE',
         faction: 'Antico Polo Tecnologico / Zensunni',
-        bodies: ['Poritrin (Terzo Pianeta)'],
+        bodies: ['Epsilon Alangue I', 'Epsilon Alangue II', 'Poritrin (Terzo Pianeta)'],
         description: 'Terzo pianeta di Epsilon Alangue. Pianeta dal clima mite dove i primi precursori dell\'effetto Holtzman condussero esperimenti sulla piegatura dello spazio.'
       },
       {
@@ -870,7 +877,7 @@
         category: 'DUNE',
         sector: 'SETTORE CENTAURI',
         faction: 'Arciduca Armand Ecaz',
-        bodies: ['Ecaz (Quarto Pianeta)', 'Rigil Kentaurus (HR 5459)'],
+        bodies: ['Toliman I', 'Toliman II', 'Toliman III', 'Ecaz (Quarto Pianeta)', 'Rigil Kentaurus (HR 5459)'],
         description: 'Quarto pianeta di Alpha Centauri B (HR 5460). Celebre in tutto l\'Impero per le sue foreste scultoree, i legni pregiati e la produzione di sostanze stupefacenti come il semuta.'
       },
       {
@@ -889,7 +896,7 @@
         category: 'DUNE',
         sector: 'SETTORE NIUSHE',
         faction: 'Casa Moritani',
-        bodies: ['Grumman (Secondo Pianeta)'],
+        bodies: ['Niushe I', 'Grumman (Secondo Pianeta)'],
         description: 'Secondo pianeta di Niushe, feudo della bellicosa Casa Moritani, impegnata in una secolare guerra di faida contro la Casa Ginaz.'
       },
       {
@@ -1336,12 +1343,17 @@
     const STAR_SYSTEMS_MAP = new Map(STAR_SYSTEMS.map(s => [s.id, s]));
 
     /**
-     * MOTORE ACUSTICO WEB AUDIO API (Effetto risonanza motori Holtzman)
+     * MOTORE ACUSTICO WEB AUDIO API (Effetto risonanza motori Holtzman) + Traccia Ambience (background.mp3)
      */
     class HoltzmanAudioEngine {
       constructor() {
         this.ctx = null;
         this.enabled = true;
+        this.ambienceEnabled = false;
+        this.ambienceAudio = new Audio('background.mp3');
+        this.ambienceAudio.loop = true;
+        this.ambienceAudio.preload = 'auto';
+        this.ambienceAudio.volume = 0.35;
       }
 
       init() {
@@ -1353,6 +1365,23 @@
         }
         if (this.ctx && this.ctx.state === 'suspended') {
           this.ctx.resume();
+        }
+      }
+
+      /**
+       * Attiva o disattiva la riproduzione in loop di background.mp3
+       */
+      setAmbienceEnabled(active) {
+        this.ambienceEnabled = active;
+        if (active) {
+          const playPromise = this.ambienceAudio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              this.ambienceEnabled = false;
+            });
+          }
+        } else {
+          this.ambienceAudio.pause();
         }
       }
 
@@ -1448,6 +1477,7 @@
         this.showGrid = true;
         this.showRoutes = true;
         this.showBscLayer = true;
+        this.showGalaxy = false;
         this.showLabels = true;
         this.showPlanetLabels = true;
 
@@ -1501,7 +1531,7 @@
           this.baseFov,
           window.innerWidth / window.innerHeight,
           0.1,
-          5000
+          35000
         );
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -1581,10 +1611,13 @@
         this.routesGroup = new THREE.Group();
         this.starsGroup = new THREE.Group();
         this.localSystemGroup = new THREE.Group();
+        this.galaxyGroup = new THREE.Group();
+        this.galaxyGroup.visible = false;
         this.scene.add(this.gridGroup);
         this.scene.add(this.routesGroup);
         this.scene.add(this.starsGroup);
         this.scene.add(this.localSystemGroup);
+        this.scene.add(this.galaxyGroup);
 
         // Mirino 3D selezione stella Bright Star Catalogue
         const ringGeo = new THREE.RingGeometry(1.4, 1.85, 32);
@@ -1652,10 +1685,14 @@
 
         domElement.addEventListener('wheel', (e) => {
           e.preventDefault();
-          const factor = e.deltaY > 0 ? 1.12 : 0.89;
-          this.desiredSpherical.radius = THREE.MathUtils.clamp(this.desiredSpherical.radius * factor, 10, 1800);
+          const factor = e.deltaY > 0 ? 1.14 : 0.88;
+          const maxZoomRadius = this.showGalaxy ? 12000 : 1800;
+          this.desiredSpherical.radius = THREE.MathUtils.clamp(this.desiredSpherical.radius * factor, 10, maxZoomRadius);
           const slider = document.getElementById('zoom-slider');
-          if (slider) slider.value = Math.min(260, Math.max(15, this.desiredSpherical.radius));
+          if (slider) {
+            slider.max = String(maxZoomRadius);
+            slider.value = Math.min(maxZoomRadius, Math.max(15, this.desiredSpherical.radius));
+          }
           this.clearRouteHover();
         }, { passive: false });
       }
@@ -1890,6 +1927,204 @@
 
         this.buildBscCatalogLayer();
         this.buildRouteLines();
+        this.buildMilkyWayGalaxy();
+      }
+
+      /**
+       * Costruisce la Via Lattea in scala galattica orientata rispetto all'equatore celeste
+       * (Polo Nord Galattico: RA 192.86°, Dec +27.13°, Centro Galattico: RA 266.40°, Dec -29.00°),
+       * utilizzando le stelle reali dello Yale Bright Star Catalogue come traccia della fascia
+       * galattica e materiale stellare procedurale per bracci a spirale e bulbo centrale.
+       */
+      buildMilkyWayGalaxy() {
+        while (this.galaxyGroup.children.length > 0) {
+          const child = this.galaxyGroup.children[0];
+          this.galaxyGroup.remove(child);
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) child.material.dispose();
+        }
+
+        const gcRa = THREE.MathUtils.degToRad(266.405);
+        const gcDec = THREE.MathUtils.degToRad(-28.936);
+        const dirToGalacticCenter = new THREE.Vector3(
+          Math.cos(gcDec) * Math.cos(gcRa),
+          Math.sin(gcDec),
+          -Math.cos(gcDec) * Math.sin(gcRa)
+        ).normalize();
+
+        const ngpRa = THREE.MathUtils.degToRad(192.859);
+        const ngpDec = THREE.MathUtils.degToRad(27.128);
+        const galacticNorth = new THREE.Vector3(
+          Math.cos(ngpDec) * Math.cos(ngpRa),
+          Math.sin(ngpDec),
+          -Math.cos(ngpDec) * Math.sin(ngpRa)
+        ).normalize();
+
+        const galacticTangent = new THREE.Vector3().crossVectors(galacticNorth, dirToGalacticCenter).normalize();
+
+        const solarGalacticR = 2350;
+        const galaxyRadius = 5200;
+        const galacticCenterPos = dirToGalacticCenter.clone().multiplyScalar(solarGalacticR);
+
+        const galBasis = new THREE.Matrix4().makeBasis(
+          dirToGalacticCenter.clone().negate(),
+          galacticNorth,
+          galacticTangent
+        );
+
+        const starCount = 26000;
+        const positions = new Float32Array(starCount * 3);
+        const colors = new Float32Array(starCount * 3);
+        const col = new THREE.Color();
+        const localPt = new THREE.Vector3();
+
+        const numArms = 4;
+        const armOffsets = [0, Math.PI * 0.52, Math.PI, Math.PI * 1.52];
+
+        for (let i = 0; i < starCount; i++) {
+          const isBulge = i < starCount * 0.22;
+          let gx = 0, gy = 0, gz = 0;
+
+          if (isBulge) {
+            const u = Math.pow(Math.random(), 1.8);
+            const r = u * 920;
+            const theta = Math.random() * Math.PI * 2;
+            const barStretch = 1.45;
+            gx = Math.cos(theta) * r * barStretch;
+            gz = Math.sin(theta) * r * 0.72;
+            gy = (Math.random() - 0.5) * 340 * (1 - u * 0.65);
+
+            const warmth = 0.85 + Math.random() * 0.15;
+            col.setRGB(warmth, warmth * 0.78, warmth * 0.48);
+          } else {
+            const armIdx = i % numArms;
+            const isArmStar = Math.random() < 0.72;
+            const r = 320 + Math.pow(Math.random(), 0.85) * (galaxyRadius - 320);
+            const spiralTwist = 3.6 * Math.log(r / 320);
+            const spread = isArmStar
+              ? (Math.random() - 0.5) * (0.28 + (r / galaxyRadius) * 0.35)
+              : (Math.random() - 0.5) * Math.PI * 2;
+
+            const angle = armOffsets[armIdx] + spiralTwist + spread;
+            gx = Math.cos(angle) * r;
+            gz = Math.sin(angle) * r;
+
+            const thickness = 110 * Math.exp(-r / 3600) + 28;
+            gy = (Math.random() + Math.random() - 1) * thickness;
+
+            if (isArmStar && Math.random() < 0.45) {
+              col.setRGB(0.62 + Math.random() * 0.2, 0.78 + Math.random() * 0.18, 1.0);
+            } else {
+              const b = 0.65 + Math.random() * 0.35;
+              col.setRGB(b, b * 0.92, b * 0.82);
+            }
+          }
+
+          localPt.set(gx, gy, gz).applyMatrix4(galBasis).add(galacticCenterPos);
+          positions[i * 3] = localPt.x;
+          positions[i * 3 + 1] = localPt.y;
+          positions[i * 3 + 2] = localPt.z;
+
+          colors[i * 3] = col.r;
+          colors[i * 3 + 1] = col.g;
+          colors[i * 3 + 2] = col.b;
+        }
+
+        const galGeo = new THREE.BufferGeometry();
+        galGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        galGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const galMat = new THREE.PointsMaterial({
+          size: 22,
+          map: this.starPointTexture,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.42,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        this.galaxyGroup.add(new THREE.Points(galGeo, galMat));
+
+        const bscTrailPositions = new Float32Array(YALE_BSC_RAW.length * 3);
+        const bscTrailColors = new Float32Array(YALE_BSC_RAW.length * 3);
+        const bscCol = new THREE.Color();
+
+        YALE_BSC_RAW.forEach(([, , raH, decD, distLy, spec], idx) => {
+          const raRad = THREE.MathUtils.degToRad(raH * 15);
+          const decRad = THREE.MathUtils.degToRad(decD);
+          const scaledR = Math.min(2600, Math.pow(distLy, 0.78) * 6.5);
+          bscTrailPositions[idx * 3] = scaledR * Math.cos(decRad) * Math.cos(raRad);
+          bscTrailPositions[idx * 3 + 1] = scaledR * Math.sin(decRad);
+          bscTrailPositions[idx * 3 + 2] = -scaledR * Math.cos(decRad) * Math.sin(raRad);
+
+          bscCol.setHex(spectralToColor(spec));
+          bscTrailColors[idx * 3] = bscCol.r;
+          bscTrailColors[idx * 3 + 1] = bscCol.g;
+          bscTrailColors[idx * 3 + 2] = bscCol.b;
+        });
+
+        const bscTraceGeo = new THREE.BufferGeometry();
+        bscTraceGeo.setAttribute('position', new THREE.BufferAttribute(bscTrailPositions, 3));
+        bscTraceGeo.setAttribute('color', new THREE.BufferAttribute(bscTrailColors, 3));
+        const bscTraceMat = new THREE.PointsMaterial({
+          size: 36,
+          map: this.starPointTexture,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        this.galaxyGroup.add(new THREE.Points(bscTraceGeo, bscTraceMat));
+
+        this.galaxySectorHighlight = new THREE.Group();
+
+        const sectorRingGeo = new THREE.RingGeometry(420, 485, 72);
+        const sectorRingMat = new THREE.MeshBasicMaterial({
+          color: 0x38BDF8,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.72,
+          depthWrite: false
+        });
+        const sectorRing = new THREE.Mesh(sectorRingGeo, sectorRingMat);
+        sectorRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), galacticNorth);
+        this.galaxySectorHighlight.add(sectorRing);
+
+        const innerRingGeo = new THREE.RingGeometry(240, 265, 64);
+        const innerRingMat = new THREE.MeshBasicMaterial({
+          color: 0xE29A3B,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.82,
+          depthWrite: false
+        });
+        const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
+        innerRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), galacticNorth);
+        this.galaxySectorHighlight.add(innerRing);
+
+        const volGeo = new THREE.SphereGeometry(450, 24, 18);
+        const volMat = new THREE.MeshBasicMaterial({
+          color: 0x38BDF8,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.14,
+          depthWrite: false
+        });
+        this.galaxySectorHighlight.add(new THREE.Mesh(volGeo, volMat));
+
+        const linkGeo = new THREE.BufferGeometry().setFromPoints([
+          galacticCenterPos.clone(),
+          new THREE.Vector3(0, 0, 0)
+        ]);
+        const linkMat = new THREE.LineBasicMaterial({
+          color: 0xE29A3B,
+          transparent: true,
+          opacity: 0.45,
+          depthWrite: false
+        });
+        this.galaxySectorHighlight.add(new THREE.Line(linkGeo, linkMat));
+
+        this.galaxyGroup.add(this.galaxySectorHighlight);
       }
 
       /**
@@ -2021,7 +2256,15 @@
         const labelsLayer = document.getElementById('labels-layer');
         const createdPlanetsByName = new Map();
 
+        const systemKeyName = sys.planet.split(' (')[0].split(' [')[0].trim().toLowerCase();
+        let featuredPlanetIdx = primaryBodies.findIndex((bName) => {
+          const cleanBody = bName.split(' (')[0].trim().toLowerCase();
+          return cleanBody === systemKeyName || (sys.id === 'sol' && cleanBody === 'terra');
+        });
+        if (featuredPlanetIdx < 0) featuredPlanetIdx = 0;
+
         primaryBodies.forEach((bodyName, idx) => {
+          const isFeatured = idx === featuredPlanetIdx;
           const t = primaryBodies.length === 1 ? 0.42 : idx / (primaryBodies.length - 1);
           const orbitRadius = minSafeOrbit + t * span;
 
@@ -2032,17 +2275,17 @@
           }
           const orbitGeo = new THREE.BufferGeometry().setFromPoints(ringPoints);
           const orbitMat = new THREE.LineBasicMaterial({
-            color: idx === 0 ? 0x38BDF8 : 0x94A3B8,
+            color: isFeatured ? 0x38BDF8 : 0x94A3B8,
             transparent: true,
-            opacity: idx === 0 ? 0.55 : 0.25,
+            opacity: isFeatured ? 0.62 : 0.24,
             depthWrite: false
           });
           this.localSystemGroup.add(new THREE.Line(orbitGeo, orbitMat));
 
-          const planetSize = idx === 0 ? 0.62 : 0.42;
-          const planetColor = idx === 0
+          const planetSize = isFeatured ? 0.62 : 0.36;
+          const planetColor = isFeatured
             ? (sys.id === 'caladan' ? 0x0EA5E9 : (sys.id === 'arrakis' ? 0xE29A3B : 0x38BDF8))
-            : 0xCBD5E1;
+            : 0x94A3B8;
 
           const pGeo = new THREE.SphereGeometry(planetSize, 20, 20);
           const pMat = new THREE.MeshStandardMaterial({
@@ -2050,7 +2293,7 @@
             roughness: 0.65,
             metalness: 0.15,
             emissive: planetColor,
-            emissiveIntensity: 0.22
+            emissiveIntensity: isFeatured ? 0.26 : 0.14
           });
           const pMesh = new THREE.Mesh(pGeo, pMat);
           const initialAngle = idx * 1.35 + 0.6;
@@ -2064,7 +2307,6 @@
             bodyRadius: planetSize,
             orbitRadius,
             angle: initialAngle,
-            // Tutti i pianeti del Sistema Solare e dei sistemi canonici di Dune orbitano in senso progrado (antiorario visto da +Y)
             speed: -(0.28 / Math.sqrt(orbitRadius))
           };
           this.localSystemGroup.add(pMesh);
@@ -2075,7 +2317,7 @@
           pLabel.className = 'star-label pointer-events-none';
           pLabel.style.display = 'none';
           pLabel.innerHTML = `
-            <div class="px-1.5 py-0.5 rounded border border-cyanHoltzman/50 bg-panelSolid/90 text-cyanHoltzman font-mono text-[9px] whitespace-nowrap shadow">
+            <div class="px-1.5 py-0.5 rounded border ${isFeatured ? 'border-cyanHoltzman/60 bg-panelSolid/95 text-cyanHoltzman' : 'border-slate-700/80 bg-panelSolid/85 text-slate-300'} font-mono text-[9px] whitespace-nowrap shadow">
               <span class="text-slate-400">ORB.${idx + 1}</span> ${bodyName}
             </div>
           `;
@@ -2129,7 +2371,6 @@
             bodyRadius: mSize,
             orbitRadius: moonOrbitRadius,
             angle: initialMoonAngle,
-            // Rivoluzione prograda (antioraria vista da +Y) coerente con il pianeta madre
             speed: -(1.35 / Math.sqrt(moonOrbitRadius))
           };
           parentPlanet.add(mMesh);
@@ -2210,7 +2451,7 @@
       }
 
       /**
-       * Selezione 3D tramite raycasting sulle stelle principali o sul catalogo BSC
+       * Restituisce la posizione 3D corrente di un sistema
        */
       getSystemWorldPosition(sys) {
         if (!sys) return new THREE.Vector3();
@@ -2371,6 +2612,31 @@
           });
         }
 
+        const btnGalaxy = document.getElementById('toggle-galaxy');
+        if (btnGalaxy) {
+          btnGalaxy.addEventListener('click', () => {
+            this.audio.playSelectClick();
+            this.showGalaxy = !this.showGalaxy;
+            if (this.galaxyGroup) this.galaxyGroup.visible = this.showGalaxy;
+            this.styleToggleButton(btnGalaxy, this.showGalaxy);
+
+            this.scene.fog.density = this.showGalaxy ? 0.000045 : 0.00042;
+            const maxZoomRadius = this.showGalaxy ? 12000 : 1800;
+            const zoomSlider = document.getElementById('zoom-slider');
+            if (zoomSlider) {
+              zoomSlider.max = String(maxZoomRadius);
+            }
+            if (!this.showGalaxy && this.desiredSpherical.radius > 1800) {
+              this.desiredSpherical.radius = 1200;
+            }
+            this.showToast(
+              this.showGalaxy
+                ? 'VISTA GALATTICA ATTIVA — ZOOM OUT ESTESO FINO A SCALA VIA LATTEA'
+                : 'VISTA GALATTICA DISATTIVATA'
+            );
+          });
+        }
+
         const btnLabels = document.getElementById('toggle-labels');
         if (btnLabels) {
           btnLabels.addEventListener('click', () => {
@@ -2386,6 +2652,23 @@
             this.audio.playSelectClick();
             this.showPlanetLabels = !this.showPlanetLabels;
             this.styleToggleButton(btnPlanets, this.showPlanetLabels);
+          });
+        }
+
+        const btnAmbience = document.getElementById('toggle-ambience');
+        const ambienceLed = document.getElementById('ambience-led');
+        if (btnAmbience) {
+          btnAmbience.addEventListener('click', () => {
+            const nextState = !this.audio.ambienceEnabled;
+            this.audio.setAmbienceEnabled(nextState);
+            btnAmbience.dataset.active = String(this.audio.ambienceEnabled);
+            if (this.audio.ambienceEnabled) {
+              btnAmbience.className = 'px-2 py-1 rounded border border-cyanHoltzman/60 bg-cyanDim text-cyanHoltzman hover:border-cyanHoltzman transition uppercase flex items-center gap-1.5';
+              if (ambienceLed) ambienceLed.className = 'w-1.5 h-1.5 rounded-full bg-cyanHoltzman';
+            } else {
+              btnAmbience.className = 'px-2 py-1 rounded border border-slate-700 bg-slate-900/50 text-slate-500 hover:border-cyanHoltzman transition uppercase flex items-center gap-1.5';
+              if (ambienceLed) ambienceLed.className = 'w-1.5 h-1.5 rounded-full bg-slate-600';
+            }
           });
         }
 
@@ -2645,7 +2928,6 @@
           const cleanHr = sys.hr && !sys.hr.startsWith('N/D') ? sys.hr : '';
 
           if (sys.id === this.currentSystemId) {
-            // Sul sistema in cui ci si trova al momento non viene riportata alcuna distanza
             if (cleanHr) {
               subEl.textContent = cleanHr;
               subEl.style.display = 'block';
@@ -2745,7 +3027,6 @@
         const bodyCenter = new THREE.Vector3();
         const toBody = new THREE.Vector3();
 
-        // 1. Controllo occlusione da parte delle stelle
         for (const [sysId, mesh] of this.systemMeshes.entries()) {
           if (sysId === ignoreSystemId) continue;
 
@@ -2763,7 +3044,6 @@
           }
         }
 
-        // 2. Controllo occlusione da parte dei pianeti e delle lune locali
         for (const pMesh of this.localPlanetMeshes) {
           if (pMesh === ignorePlanetMesh) continue;
 
@@ -2793,7 +3073,6 @@
         const projVec = new THREE.Vector3();
         const worldAnchor = new THREE.Vector3();
 
-        // 1. Etichette stelle principali
         CORE_STAR_SYSTEMS.forEach((sys) => {
           const el = this.labelElements.get(sys.id);
           const mesh = this.systemMeshes.get(sys.id);
@@ -2807,7 +3086,6 @@
           worldAnchor.copy(mesh.position);
           worldAnchor.y += (this.systemRadii.get(sys.id) || 2.0) + 0.9;
 
-          // Nasconde l'etichetta se si trova dietro il disco di una stella o di un pianeta
           if (this.isPointOccludedByBody(worldAnchor, sys.id, null)) {
             el.style.display = 'none';
             return;
@@ -2828,7 +3106,6 @@
           }
         });
 
-        // 2. Etichette pianeti locali (visibili in prossimità del sistema)
         const isNearSystem = this.spherical.radius < 62 && !this.isJumping;
         this.localPlanetMeshes.forEach((pMesh, idx) => {
           const el = this.planetLabelElements[idx];
@@ -2842,7 +3119,6 @@
           pMesh.getWorldPosition(worldAnchor);
           worldAnchor.y += (pMesh.userData.bodyRadius || 0.4) + 0.45;
 
-          // Nasconde l'etichetta del pianeta/luna quando passa dietro una stella o un altro pianeta
           if (this.isPointOccludedByBody(worldAnchor, null, pMesh)) {
             el.style.display = 'none';
             return;
@@ -2869,10 +3145,11 @@
        */
       animate() {
         requestAnimationFrame(() => this.animate());
+
         const dt = Math.min(this.clock.getDelta(), 0.1);
         const elapsed = this.clock.getElapsedTime();
 
-        // 1. Orbite pianeti locali
+        // 1. Aggiornamento orbite pianeti e lune locali
         this.localPlanetMeshes.forEach((pMesh) => {
           pMesh.userData.angle += pMesh.userData.speed * dt;
           const r = pMesh.userData.orbitRadius;
@@ -2880,11 +3157,23 @@
           pMesh.position.z = Math.sin(pMesh.userData.angle) * r;
         });
 
-        // 2. Animazione mirino 3D catalogo BSC
+        // 2. Animazione mirino 3D catalogo BSC e settore galattico evidenziato
         if (this.bscSelectionRing && this.bscSelectionRing.visible) {
           this.bscSelectionRing.lookAt(this.camera.position);
           const s = 1 + Math.sin(elapsed * 4.5) * 0.14;
           this.bscSelectionRing.scale.set(s, s, 1);
+        }
+
+        if (this.galaxyGroup && this.galaxyGroup.visible && this.galaxySectorHighlight) {
+          const curSys = STAR_SYSTEMS_MAP.get(this.currentSystemId);
+          if (curSys) {
+            const curPos = this.getSystemWorldPosition(curSys);
+            this.galaxySectorHighlight.children[0].position.copy(curPos);
+            this.galaxySectorHighlight.children[1].position.copy(curPos);
+            this.galaxySectorHighlight.children[2].position.copy(curPos);
+          }
+          const pulseScale = 1 + Math.sin(elapsed * 2.2) * 0.05;
+          this.galaxySectorHighlight.children[1].scale.set(pulseScale, pulseScale, 1);
         }
 
         // 3. Gestione Salto Iperspaziale (Piegatura dello Spazio Holtzman)
@@ -2896,7 +3185,6 @@
           this.cameraTarget.lerpVectors(this.jumpStartPos, this.jumpEndPos, ease);
           this.desiredTarget.copy(this.cameraTarget);
 
-          // Effetto tunnel particellare e distorsione FOV
           const pulse = Math.sin(t * Math.PI);
           this.camera.fov = this.baseFov + pulse * 38;
           this.camera.updateProjectionMatrix();
@@ -2936,19 +3224,16 @@
             }
           }
         } else {
-          // Interpolazione morbida telecamera orbitale
           this.cameraTarget.lerp(this.desiredTarget, 0.12);
           this.spherical.radius = THREE.MathUtils.lerp(this.spherical.radius, this.desiredSpherical.radius, 0.12);
           this.spherical.phi = THREE.MathUtils.lerp(this.spherical.phi, this.desiredSpherical.phi, 0.14);
           this.spherical.theta = THREE.MathUtils.lerp(this.spherical.theta, this.desiredSpherical.theta, 0.14);
         }
 
-        // Posizionamento camera da coordinate sferiche
         const offset = new THREE.Vector3().setFromSpherical(this.spherical);
         this.camera.position.copy(this.cameraTarget).add(offset);
         this.camera.lookAt(this.cameraTarget);
 
-        // Aggiornamento Bussola Galattica HUD
         const azDeg = ((THREE.MathUtils.radToDeg(this.spherical.theta) % 360) + 360) % 360;
         const elDeg = 90 - THREE.MathUtils.radToDeg(this.spherical.phi);
         const azEl = document.getElementById('hud-azimuth');
