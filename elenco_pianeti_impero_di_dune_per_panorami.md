@@ -25,7 +25,7 @@ Per ciascuno dei **22 sistemi dell'Impero di Dune** presenti in `dune_star_map.h
 | 19 | **Grumman** | `grumman` | `img/grumman01.jpg` | Da creare | Fortezze militari su altopiani rocciosi, terre brulle e cieli ramati tipici di una stella di classe K. |
 | 20 | **Buzzell** | `buzzell` | `img/buzzell01.jpg` | Da creare | Distesa oceanica quasi infinita con pochi scogli affioranti, mare profondissimo e orizzonte marino a 360° sotto un cielo azzurro intenso. |
 | 21 | **Junction** | `junction` | `img/junction01.jpg` | Da creare | Spazioporto monumentale della Gilda Spaziale, piattaforme d'attracco, torri di controllo e cielo azzurro-bianco. |
-| 22 | **Vecchia Terra (Sol)** | `sol` | `img/sol01.jpg` | Da creare | Paesaggio post-Jihad Butleriano: rovine silenziose ricoperte dalla vegetazione, oceani e cielo terrestre velato. |
+| 22 | **Vecchia Terra (Sol)** | `sol` | `img/terra01.jpg` ... `04.jpg` | **Completato (4 scene)** | Paesaggio post-Jihad Butleriano: rovine silenziose ricoperte dalla vegetazione, oceani e cielo terrestre velato. |
 
 ---
 
