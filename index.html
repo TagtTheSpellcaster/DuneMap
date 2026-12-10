@@ -193,6 +193,83 @@
     <span id="route-hover-text"></span>
   </div>
 
+  <!-- MODALE SEMITRASPARENTE ISTRUZIONI D'USO -->
+  <div id="instructions-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-void/45 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded border border-amberGuild/70 shadow-2xl corner-bracket overflow-hidden" style="background-color: rgba(10, 14, 21, 0.62); backdrop-filter: blur(12px);">
+      
+      <!-- Intestazione Modale -->
+      <div class="px-4 py-3 border-b border-amberGuild/40 flex items-center justify-between bg-void/50 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-amberGuild indicator-active"></span>
+          <h2 class="font-mono text-xs sm:text-sm font-semibold tracking-[0.16em] text-amberGuild uppercase">
+            Manuale Operativo // Plancia Navigatore Gilda
+          </h2>
+        </div>
+        <button id="btn-close-instructions" class="px-2.5 py-1 rounded border border-slate-500/70 bg-void/60 text-slate-200 hover:border-amberGuild hover:text-amberGuild font-mono text-[11px] uppercase tracking-wider transition">
+          Chiudi [ESC]
+        </button>
+      </div>
+
+      <!-- Contenuto Scrollabile Istruzioni -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-[13px] leading-relaxed text-slate-100 select-text">
+        
+        <section class="space-y-1.5">
+          <h3 class="font-mono text-[11px] font-semibold tracking-[0.14em] text-cyanHoltzman uppercase border-b border-borderTech pb-1">
+            1. Esplorazione dello Spazio 3D e Scala Galattica
+          </h3>
+          <ul class="space-y-1 text-slate-200 list-disc pl-4">
+            <li><strong class="text-amberGuild font-mono">Rotazione orbitale:</strong> Tieni premuto il tasto sinistro del mouse (o trascina con un dito su schermi touch) e muovi il puntatore per ruotare attorno al sistema attuale.</li>
+            <li><strong class="text-amberGuild font-mono">Zoom:</strong> Usa la rotella del mouse, il gesto <em>pinch-to-zoom</em> su touch oppure lo slider <strong>Zoom</strong> nella <em>Bussola Galattica</em> in basso a sinistra. Attivando <strong>Galassia</strong>, lo zoom-out si estende fino all'intera Via Lattea.</li>
+            <li><strong class="text-amberGuild font-mono">Centra vista:</strong> Premi <strong>Centra</strong> nella barra superiore per riportare istantaneamente la telecamera in orbita ravvicinata attorno al sistema in cui ti trovi.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-1.5">
+          <h3 class="font-mono text-[11px] font-semibold tracking-[0.14em] text-cyanHoltzman uppercase border-b border-borderTech pb-1">
+            2. Controlli Ottici e Strati Visivi (Barra Superiore)
+          </h3>
+          <ul class="space-y-1 text-slate-200 list-disc pl-4">
+            <li><strong class="text-amberGuild font-mono">Scala:</strong> Alterna tra <strong>Logaritmica</strong> (ottimizzata per navigare agevolmente da pochi anni luce fino a oltre 6.000 AL) e <strong>Lineare Reale</strong>.</li>
+            <li><strong class="text-amberGuild font-mono">Settori:</strong> Mostra o nasconde il reticolo equatoriale e le linee verticali di proiezione (Declinazione) di ciascuna stella.</li>
+            <li><strong class="text-amberGuild font-mono">Rotte:</strong> Attiva o disattiva le rotte commerciali degli Heighliner della Gilda Spaziale (linee verdi).</li>
+            <li><strong class="text-amberGuild font-mono">Catalogo HR:</strong> Mostra o nasconde le oltre 135 stelle reali dello <em>Yale Bright Star Catalogue</em>, filtrabili per magnitudine apparente ($V_{mag}$) nella plancia di destra.</li>
+            <li><strong class="text-amberGuild font-mono">Galassia:</strong> Visualizza la Via Lattea orientata astronomicamente rispetto all'equatore celeste, evidenziando con una sfera reticolata il settore attuale.</li>
+            <li><strong class="text-amberGuild font-mono">Etichette / Pianeti:</strong> Attiva i nomi dei sistemi (con distanza relativa dalla posizione attuale) e, a distanza ravvicinata, le orbite dei pianeti (<span class="font-mono text-cyanHoltzman">ORB.x</span>) e delle lune (<span class="font-mono text-amberGuild">SAT.x</span>).</li>
+            <li><strong class="text-amberGuild font-mono">Ambience / Audio:</strong> Attiva il sottofondo spaziale continuo e gli effetti acustici sintetizzati del motore Holtzman.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-1.5">
+          <h3 class="font-mono text-[11px] font-semibold tracking-[0.14em] text-cyanHoltzman uppercase border-b border-borderTech pb-1">
+            3. Calcolo Rotta e Salto Iperspaziale Holtzman
+          </h3>
+          <p class="text-slate-200">
+            All'avvio ti trovi in orbita attorno ad <strong>Arrakis (Dune)</strong>. Puoi impostare una destinazione in quattro modi:
+          </p>
+          <ol class="space-y-1 text-slate-200 list-decimal pl-4">
+            <li>Dal menu a tendina <strong>Destinazione</strong> nel <em>Calcolatore Rotta Holtzman</em> (dove ogni meta riporta la distanza in anni luce dalla tua posizione attuale).</li>
+            <li>Tramite la barra di <strong>ricerca rapida</strong> (per pianeta, stella, casata o codice <span class="font-mono">HR</span>) e i filtri <strong>TUTTI / DUNE / PRINCIPALI / BSC (HR)</strong>.</li>
+            <li>Facendo <strong>clic diretto</strong> su una stella nello spazio 3D o sulla sua etichetta.</li>
+            <li>Avvicinandoti al sistema attuale, passando il cursore su una <strong>rotta verde</strong> collegata ad esso e cliccandola per selezionare l'estremo opposto.</li>
+          </ol>
+          <p class="text-slate-200 pt-1">
+            Una volta scelta la meta, verifica distanza e durata logaritmica nel pannello <strong>Vettore di Piegatura</strong> e premi <strong>Esegui Salto</strong> in fondo alla plancia per avviare la piegatura dello spazio.
+          </p>
+        </section>
+
+      </div>
+
+      <!-- Footer Modale -->
+      <div class="px-4 py-2.5 border-t border-borderTech bg-void/50 flex items-center justify-between font-mono text-[10px] text-slate-300 shrink-0">
+        <span>GILDA SPAZIALE // ARCHIVIO NAVIGAZIONE</span>
+        <button id="btn-confirm-instructions" class="px-3 py-1 rounded border border-amberGuild bg-amberGuild/20 hover:bg-amberGuild/35 text-amberGuild uppercase tracking-wider transition">
+          Ho capito
+        </button>
+      </div>
+
+    </div>
+  </div>
+
   <!-- BARRA SUPERIORE TELEMETRIA E CONTROLLI OTTICI -->
   <header class="fixed top-0 left-0 right-0 z-20 p-2 sm:p-3 pointer-events-none flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2">
     
@@ -215,7 +292,7 @@
               Mappa Stellare dell'Impero di Dune
             </h1>
             <span class="px-1.5 py-0.5 rounded-full border border-amberGuild/50 bg-amberDim text-amberGuild font-mono text-[10px] font-semibold tracking-wider leading-none">
-              v1.2.1
+              v1.0
             </span>
           </div>
           <p class="font-mono text-[10px] tracking-[0.14em] text-amberGuild/90 uppercase">
@@ -263,7 +340,7 @@
         </button>
       </div>
 
-      <!-- Audio, Ambience & Centra Vista -->
+      <!-- Audio, Ambience, Centra Vista & Istruzioni -->
       <div class="flex items-center gap-1.5 pl-2 border-l border-borderTech">
         <button id="toggle-ambience" class="px-2 py-1 rounded border border-slate-700 bg-slate-900/50 text-slate-500 hover:border-cyanHoltzman transition uppercase flex items-center gap-1.5" data-active="false" title="Attiva o disattiva il sottofondo sonoro spaziale (background.mp3)">
           <span id="ambience-led" class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
@@ -275,6 +352,9 @@
         </button>
         <button id="btn-reset-view" class="px-2 py-1 rounded border border-slate-600/80 bg-slate-900/60 text-slate-300 hover:border-cyanHoltzman hover:text-cyanHoltzman transition uppercase" title="Centra telecamera sul sistema attuale">
           Centra
+        </button>
+        <button id="btn-open-instructions" class="px-2 py-1 rounded border border-amberGuild/70 bg-amberDim text-amberGuild hover:bg-amberGuild/30 transition uppercase font-semibold" title="Apri il manuale d'uso della plancia">
+          Istruzioni
         </button>
       </div>
 
@@ -1391,19 +1471,34 @@
         if (!this.ctx) return;
 
         const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(180, now + 0.055);
-        
-        gain.gain.setValueAtTime(0.06, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        const duration = 0.014;
+        const bufferSize = Math.max(1, Math.floor(this.ctx.sampleRate * duration));
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
 
-        osc.connect(gain);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.pow(1 - i / bufferSize, 3.2);
+          data[i] = (Math.random() * 2 - 1) * env;
+        }
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1950, now);
+        filter.Q.setValueAtTime(1.6, now);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
         gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.06);
+
+        noise.start(now);
+        noise.stop(now + duration);
       }
 
       playHoltzmanFold(durationSec = 2.6) {
@@ -2547,6 +2642,55 @@
        * Collegamento eventi UI plancia
        */
       initUI() {
+        // Modale Istruzioni
+        const modalInstructions = document.getElementById('instructions-modal');
+        const btnOpenInstructions = document.getElementById('btn-open-instructions');
+        const btnCloseInstructions = document.getElementById('btn-close-instructions');
+        const btnConfirmInstructions = document.getElementById('btn-confirm-instructions');
+
+        const toggleInstructionsModal = (show) => {
+          if (!modalInstructions) return;
+          if (show) {
+            modalInstructions.classList.remove('hidden');
+            modalInstructions.classList.add('flex');
+          } else {
+            modalInstructions.classList.add('hidden');
+            modalInstructions.classList.remove('flex');
+          }
+        };
+
+        if (btnOpenInstructions) {
+          btnOpenInstructions.addEventListener('click', () => {
+            this.audio.playSelectClick();
+            toggleInstructionsModal(true);
+          });
+        }
+        if (btnCloseInstructions) {
+          btnCloseInstructions.addEventListener('click', () => {
+            this.audio.playSelectClick();
+            toggleInstructionsModal(false);
+          });
+        }
+        if (btnConfirmInstructions) {
+          btnConfirmInstructions.addEventListener('click', () => {
+            this.audio.playSelectClick();
+            toggleInstructionsModal(false);
+          });
+        }
+        if (modalInstructions) {
+          modalInstructions.addEventListener('click', (e) => {
+            if (e.target === modalInstructions) {
+              this.audio.playSelectClick();
+              toggleInstructionsModal(false);
+            }
+          });
+        }
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modalInstructions && !modalInstructions.classList.contains('hidden')) {
+            toggleInstructionsModal(false);
+          }
+        });
+
         const btnScale = document.getElementById('btn-scale-mode');
         if (btnScale) {
           btnScale.addEventListener('click', () => {
