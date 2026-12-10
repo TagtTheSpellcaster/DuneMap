@@ -1,6 +1,6 @@
 # Mappa Stellare dell'Impero di Dune — Gilda Spaziale
 
-![Version](https://img.shields.io/badge/version-1.2-E29A3B?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.2.1-E29A3B?style=flat-square)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-000000?style=flat-square)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38BDF8?style=flat-square)
