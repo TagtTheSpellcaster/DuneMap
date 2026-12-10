@@ -9,6 +9,8 @@
 
 Applicazione web interattiva in 3D che simula la plancia di navigazione di un incrociatore Heighliner della Gilda Spaziale nell'universo di **Dune** (Anno 10191 A.G.). La mappa rappresenta in scala astronomica tutti i principali sistemi planetari citati nel ciclo di Frank Herbert, la Vecchia Terra (Sistema Solare), le stelle di riferimento principali e oltre 135 astri reali del **Yale Bright Star Catalogue (HR / BSC)**.
 
+[Puoi usarla qui](https://tagtthespellcaster.github.io/DuneMap/)
+
 ---
 
 ## Caratteristiche principali
