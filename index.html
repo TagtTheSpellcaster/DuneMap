@@ -207,7 +207,7 @@
   <div id="fold-flash"></div>
 
   <!-- BARRA SUPERIORE TELEMETRIA E CONTROLLI OTTICI -->
-  <header class="fixed top-0 left-0 right-0 z-20 p-2 sm:p-3 pointer-events-none flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 hud-ui-layer">
+  <header id="top-hud-header" class="fixed top-0 left-0 right-0 z-20 p-2 sm:p-3 pointer-events-none flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 hud-ui-layer">
     
     <!-- Identificativo Plancia Gilda -->
     <div class="pointer-events-auto bg-panel backdrop-blur-md border border-borderTech rounded px-3 py-2 flex items-center justify-between gap-4 corner-bracket">
@@ -304,7 +304,7 @@
   </header>
 
   <!-- INDICATORE SISTEMA ATTUALE E TELEMETRIA ORBITALE (In alto a sinistra sotto header) -->
-  <aside class="fixed top-[104px] lg:top-[68px] left-2 sm:left-3 z-10 pointer-events-none max-w-[280px] sm:max-w-[320px] hud-ui-layer">
+  <aside id="current-position-panel" class="fixed top-[104px] lg:top-[96px] left-2 sm:left-3 z-10 pointer-events-none max-w-[280px] sm:max-w-[320px] hud-ui-layer">
     <div class="pointer-events-auto bg-panel backdrop-blur-md border border-borderTech rounded p-2.5 sm:p-3 corner-bracket">
       <div class="flex items-center justify-between border-b border-borderTech pb-1.5 mb-2">
         <span class="font-mono text-[10px] tracking-[0.15em] text-slate-400 uppercase">Posizione Attuale</span>
@@ -393,7 +393,7 @@
   </aside>
 
   <!-- CONSOLE DI NAVIGAZIONE DELLA GILDA SPAZIALE (Destra su desktop, cassetto su mobile) -->
-  <aside id="guild-console" class="fixed bottom-0 right-0 lg:top-[68px] lg:bottom-3 lg:right-3 z-20 w-full lg:w-[390px] max-h-[78vh] lg:max-h-none flex flex-col bg-panelSolid/95 lg:bg-panel backdrop-blur-xl border-t lg:border border-borderTech lg:rounded shadow-2xl transition-transform duration-300 ease-out hud-ui-layer">
+  <aside id="guild-console" class="fixed bottom-0 right-0 lg:top-[96px] lg:bottom-3 lg:right-3 z-20 w-full lg:w-[390px] max-h-[78vh] lg:max-h-none flex flex-col bg-panelSolid/95 lg:bg-panel backdrop-blur-xl border-t lg:border border-borderTech lg:rounded shadow-2xl transition-transform duration-300 ease-out hud-ui-layer">
     
     <!-- Intestazione Console -->
     <div class="px-3.5 py-2.5 border-b border-borderTech flex items-center justify-between shrink-0 bg-slate-900/60">
@@ -2554,188 +2554,239 @@
           this.camera.aspect = window.innerWidth / window.innerHeight;
           this.camera.updateProjectionMatrix();
           this.renderer.setSize(window.innerWidth, window.innerHeight);
+          this.syncHudPanelsLayout();
         });
 
         this.setupCameraControls(container);
       }
 
-      setupCameraControls(domElement) {
-        domElement.addEventListener('mousedown', (e) => {
+      setupCameraControls(container) {
+        const zoomSlider = document.getElementById('zoom-slider');
+        let initialPinchDistance = null;
+
+        const getMinZoomRadius = () => (this.isPlanetOrbitView ? 1.15 : 8);
+        const getMaxZoomRadius = () => (this.showGalaxy ? 12000 : 1800);
+
+        const clampRadius = (r) => Math.max(getMinZoomRadius(), Math.min(getMaxZoomRadius(), r));
+
+        const syncSlider = () => {
+          if (zoomSlider) {
+            zoomSlider.value = String(Math.round(this.desiredSpherical.radius));
+          }
+        };
+
+        // Mouse down / drag
+        container.addEventListener('mousedown', (e) => {
+          if (e.button !== 0 || this.isJumping || this.isLanding || this.isTakingOff) return;
           this.isDragging = true;
           this.dragDistance = 0;
-          this.prevPointer = { x: e.clientX, y: e.clientY };
+          this.prevPointer.x = e.clientX;
+          this.prevPointer.y = e.clientY;
+          this.clearRouteHover();
         });
 
         window.addEventListener('mousemove', (e) => {
-          if (this.isDragging) {
-            const dx = e.clientX - this.prevPointer.x;
-            const dy = e.clientY - this.prevPointer.y;
-            this.dragDistance += Math.hypot(dx, dy);
-
-            if (this.isSurfaceView) {
-              this.desiredSurfaceYaw += dx * 0.0038;
-              this.desiredSurfacePitch = Math.max(
-                -Math.PI * 0.47,
-                Math.min(Math.PI * 0.47, this.desiredSurfacePitch + dy * 0.0038)
-              );
-            } else {
-              this.desiredSpherical.theta -= dx * 0.0055;
-              this.desiredSpherical.phi = Math.max(
-                0.08,
-                Math.min(Math.PI - 0.08, this.desiredSpherical.phi - dy * 0.0055)
-              );
+          if (!this.isDragging) {
+            if (!this.isSurfaceView && !this.isLanding && !this.isTakingOff) {
+              this.handleRouteHover(e.clientX, e.clientY);
             }
-            this.prevPointer = { x: e.clientX, y: e.clientY };
-            this.clearRouteHover();
-          } else if (!this.isSurfaceView) {
-            this.handleRouteHover(e.clientX, e.clientY);
+            return;
+          }
+
+          const dx = e.clientX - this.prevPointer.x;
+          const dy = e.clientY - this.prevPointer.y;
+          this.dragDistance += Math.hypot(dx, dy);
+          this.prevPointer.x = e.clientX;
+          this.prevPointer.y = e.clientY;
+
+          if (this.isSurfaceView) {
+            // Rotazione visuale a 360° x 180° sulla superficie planetaria (ordine invertito naturale)
+            this.desiredSurfaceYaw += dx * 0.0042;
+            this.desiredSurfacePitch = Math.max(
+              -Math.PI * 0.47,
+              Math.min(Math.PI * 0.47, this.desiredSurfacePitch + dy * 0.0042)
+            );
+          } else {
+            this.desiredSpherical.theta -= dx * 0.0055;
+            this.desiredSpherical.phi = Math.max(
+              0.08,
+              Math.min(Math.PI - 0.08, this.desiredSpherical.phi - dy * 0.0055)
+            );
           }
         });
 
         window.addEventListener('mouseup', (e) => {
-          if (this.isDragging && this.dragDistance < 6 && !this.isSurfaceView) {
+          if (!this.isDragging) return;
+          const wasClick = this.dragDistance < 6;
+          this.isDragging = false;
+          if (wasClick && e.target === this.renderer.domElement) {
             this.handleCanvasClick(e.clientX, e.clientY);
           }
-          this.isDragging = false;
         });
 
-        domElement.addEventListener('wheel', (e) => {
+        // Rotella zoom
+        container.addEventListener('wheel', (e) => {
           e.preventDefault();
-          if (this.isSurfaceView || this.isLanding || this.isTakingOff) return;
-          const factor = e.deltaY > 0 ? 1.14 : 0.88;
-          const minZoomRadius = this.isPlanetOrbitView ? 1.45 : 10;
-          const maxZoomRadius = this.showGalaxy ? 12000 : 1800;
-          const nextRadius = THREE.MathUtils.clamp(this.desiredSpherical.radius * factor, minZoomRadius, maxZoomRadius);
+          if (this.isJumping || this.isLanding || this.isTakingOff) return;
 
-          if (this.isPlanetOrbitView && e.deltaY > 0 && nextRadius > 9.5) {
-            this.setPlanetOrbitMode(false);
+          if (this.isSurfaceView) {
+            this.camera.fov = Math.max(32, Math.min(88, this.camera.fov + e.deltaY * 0.03));
+            this.camera.updateProjectionMatrix();
             return;
           }
 
-          this.desiredSpherical.radius = nextRadius;
-          const slider = document.getElementById('zoom-slider');
-          if (slider) {
-            slider.max = String(maxZoomRadius);
-            slider.value = Math.min(maxZoomRadius, Math.max(15, this.desiredSpherical.radius));
-          }
-          this.clearRouteHover();
+          const factor = e.deltaY > 0 ? 1.12 : 0.89;
+          this.desiredSpherical.radius = clampRadius(this.desiredSpherical.radius * factor);
+          syncSlider();
         }, { passive: false });
 
-        let lastTouchDist = 0;
-        domElement.addEventListener('touchstart', (e) => {
+        // Controlli Touch (orbita 1 dito + pinch-to-zoom 2 dita)
+        container.addEventListener('touchstart', (e) => {
+          if (this.isJumping || this.isLanding || this.isTakingOff) return;
           if (e.touches.length === 1) {
             this.isDragging = true;
             this.dragDistance = 0;
-            this.prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            this.prevPointer.x = e.touches[0].clientX;
+            this.prevPointer.y = e.touches[0].clientY;
+            initialPinchDistance = null;
           } else if (e.touches.length === 2) {
             this.isDragging = false;
-            lastTouchDist = Math.hypot(
+            initialPinchDistance = Math.hypot(
               e.touches[0].clientX - e.touches[1].clientX,
               e.touches[0].clientY - e.touches[1].clientY
             );
           }
         }, { passive: true });
 
-        domElement.addEventListener('touchmove', (e) => {
+        container.addEventListener('touchmove', (e) => {
+          if (this.isJumping || this.isLanding || this.isTakingOff) return;
           if (e.touches.length === 1 && this.isDragging) {
             const dx = e.touches[0].clientX - this.prevPointer.x;
             const dy = e.touches[0].clientY - this.prevPointer.y;
             this.dragDistance += Math.hypot(dx, dy);
+            this.prevPointer.x = e.touches[0].clientX;
+            this.prevPointer.y = e.touches[0].clientY;
+
             if (this.isSurfaceView) {
-              this.desiredSurfaceYaw += dx * 0.0045;
+              this.desiredSurfaceYaw += dx * 0.0048;
               this.desiredSurfacePitch = Math.max(
                 -Math.PI * 0.47,
-                Math.min(Math.PI * 0.47, this.desiredSurfacePitch + dy * 0.0045)
+                Math.min(Math.PI * 0.47, this.desiredSurfacePitch + dy * 0.0048)
               );
             } else {
-              this.desiredSpherical.theta -= dx * 0.0065;
-              this.desiredSpherical.phi = Math.max(0.08, Math.min(Math.PI - 0.08, this.desiredSpherical.phi - dy * 0.0065));
+              this.desiredSpherical.theta -= dx * 0.006;
+              this.desiredSpherical.phi = Math.max(
+                0.08,
+                Math.min(Math.PI - 0.08, this.desiredSpherical.phi - dy * 0.006)
+              );
             }
-            this.prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-          } else if (e.touches.length === 2 && !this.isSurfaceView) {
-            const dist = Math.hypot(
+          } else if (e.touches.length === 2 && initialPinchDistance) {
+            const currentDist = Math.hypot(
               e.touches[0].clientX - e.touches[1].clientX,
               e.touches[0].clientY - e.touches[1].clientY
             );
-            if (lastTouchDist > 0) {
-              const minZoomRadius = this.isPlanetOrbitView ? 1.45 : 10;
-              const maxZoomRadius = this.showGalaxy ? 12000 : 1800;
-              const scale = lastTouchDist / dist;
-              this.desiredSpherical.radius = THREE.MathUtils.clamp(this.desiredSpherical.radius * scale, minZoomRadius, maxZoomRadius);
+            const ratio = initialPinchDistance / Math.max(10, currentDist);
+            initialPinchDistance = currentDist;
+
+            if (this.isSurfaceView) {
+              this.camera.fov = Math.max(32, Math.min(88, this.camera.fov * ratio));
+              this.camera.updateProjectionMatrix();
+            } else {
+              this.desiredSpherical.radius = clampRadius(this.desiredSpherical.radius * ratio);
+              syncSlider();
             }
-            lastTouchDist = dist;
           }
         }, { passive: true });
 
-        domElement.addEventListener('touchend', (e) => {
-          if (this.isDragging && this.dragDistance < 8 && e.changedTouches.length > 0 && !this.isSurfaceView) {
-            this.handleCanvasClick(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        container.addEventListener('touchend', (e) => {
+          if (e.touches.length === 0) {
+            if (this.isDragging && this.dragDistance < 8 && e.changedTouches.length > 0) {
+              const t = e.changedTouches[0];
+              this.handleCanvasClick(t.clientX, t.clientY);
+            }
+            this.isDragging = false;
+            initialPinchDistance = null;
           }
-          this.isDragging = false;
-          lastTouchDist = 0;
-        });
+        }, { passive: true });
+
+        // Slider Zoom Bussola Galattica
+        if (zoomSlider) {
+          zoomSlider.addEventListener('input', (e) => {
+            if (this.isJumping || this.isLanding || this.isTakingOff || this.isSurfaceView) return;
+            this.desiredSpherical.radius = clampRadius(parseFloat(e.target.value));
+          });
+        }
       }
 
       handleCanvasClick(clientX, clientY) {
-        if (this.isSurfaceView || this.isLanding || this.isTakingOff) return;
+        if (this.isSurfaceView || this.isLanding || this.isTakingOff || this.isJumping) return;
+
         this.pointer.x = (clientX / window.innerWidth) * 2 - 1;
         this.pointer.y = -(clientY / window.innerHeight) * 2 + 1;
         this.raycaster.setFromCamera(this.pointer, this.camera);
 
-        // 0. Clic sul pianeta principale locale per entrare in vista orbitale ravvicinata
-        if (this.featuredPlanetMesh && !this.isJumping && this.spherical.radius < 75) {
-          const planetHits = this.raycaster.intersectObject(this.featuredPlanetMesh, true);
-          if (planetHits.length > 0) {
+        // 1. Clic su rotta verde evidenziata
+        if (this.hoveredRouteLine) {
+          const { idA, idB } = this.hoveredRouteLine.userData;
+          const targetId = idA === this.currentSystemId ? idB : idA;
+          if (targetId) {
             this.audio.playSelectClick();
-            if (!this.isPlanetOrbitView) {
-              this.setPlanetOrbitMode(true);
-            }
+            this.previewDestination(targetId);
             return;
           }
         }
 
-        // 1. Controlla prima le stelle principali
-        const coreMeshes = Array.from(this.systemMeshes.values());
-        const coreHits = this.raycaster.intersectObjects(coreMeshes, false);
-        if (coreHits.length > 0 && coreHits[0].object.userData.systemId) {
-          this.audio.playSelectClick();
-          this.previewDestination(coreHits[0].object.userData.systemId);
-          return;
-        }
-
-        // 2. Controlla poi la nuvola del Bright Star Catalogue
-        if (this.bscPoints && this.showBscLayer) {
-          const bscHits = this.raycaster.intersectObject(this.bscPoints, false);
-          if (bscHits.length > 0) {
-            for (const hit of bscHits) {
-              const sys = BSC_CATALOG_SYSTEMS[hit.index];
-              if (sys && sys.vmag <= this.magLimit) {
-                this.audio.playSelectClick();
-                this.previewDestination(sys.id);
-                return;
-              }
-            }
+        // 2. Clic sul pianeta principale locale per entrare in orbita ravvicinata
+        if (this.featuredPlanetMesh && !this.isPlanetOrbitView && this.spherical.radius < 75) {
+          const planetHits = this.raycaster.intersectObject(this.featuredPlanetMesh, true);
+          if (planetHits.length > 0) {
+            this.audio.playSelectClick();
+            this.setPlanetOrbitMode(true);
+            return;
           }
         }
 
-        // 3. Controlla se si è cliccato su una rotta collegata al sistema visitato
-        const isNearVisitedSystem = this.spherical.radius < 72 && !this.isJumping;
-        if (isNearVisitedSystem && this.showRoutes && this.routeLines.length > 0) {
-          const activeSystemRoutes = this.routeLines.filter(
-            (line) => line.userData.idA === this.currentSystemId || line.userData.idB === this.currentSystemId
-          );
-          if (activeSystemRoutes.length > 0) {
-            const routeHits = this.raycaster.intersectObjects(activeSystemRoutes, false);
-            if (routeHits.length > 0) {
-              const hitLine = routeHits[0].object;
-              const destId = hitLine.userData.idA === this.currentSystemId
-                ? hitLine.userData.idB
-                : hitLine.userData.idA;
-              if (destId && destId !== this.currentSystemId) {
-                this.audio.playSelectClick();
-                this.previewDestination(destId);
-              }
+        // 3. Clic sulle stelle dei sistemi principali (Dune + Reali)
+        const coreMeshes = Array.from(this.systemMeshes.values());
+        const coreHits = this.raycaster.intersectObjects(coreMeshes, false);
+        if (coreHits.length > 0) {
+          const clickedId = coreHits[0].object.userData.systemId;
+          if (clickedId) {
+            this.audio.playSelectClick();
+            this.previewDestination(clickedId);
+            return;
+          }
+        }
+
+        // 4. Clic sulle stelle del Yale Bright Star Catalogue (HR / BSC)
+        if (this.showBscLayer && this.bscPoints) {
+          const bscHits = this.raycaster.intersectObject(this.bscPoints, false);
+          if (bscHits.length > 0) {
+            const idx = bscHits[0].index;
+            const bscSys = BSC_CATALOG_SYSTEMS[idx];
+            if (bscSys && bscSys.vmag <= this.magLimit) {
+              this.audio.playSelectClick();
+              this.previewDestination(bscSys.id);
             }
+          }
+        }
+      }
+
+      syncHudPanelsLayout() {
+        const header = document.getElementById('top-hud-header');
+        const currentPanel = document.getElementById('current-position-panel');
+        const consolePanel = document.getElementById('guild-console');
+        if (!header) return;
+
+        const topOffset = Math.ceil(header.getBoundingClientRect().bottom + 6);
+        if (currentPanel) {
+          currentPanel.style.top = `${topOffset}px`;
+        }
+        if (consolePanel) {
+          if (window.innerWidth >= 1024) {
+            consolePanel.style.top = `${topOffset}px`;
+          } else {
+            consolePanel.style.top = '';
           }
         }
       }
@@ -4170,6 +4221,11 @@
 
       initUI() {
         this.populateDropdown();
+        this.syncHudPanelsLayout();
+        requestAnimationFrame(() => this.syncHudPanelsLayout());
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => this.syncHudPanelsLayout());
+        }
 
         document.getElementById('destination-select').addEventListener('change', (e) => {
           this.audio.playSelectClick();
