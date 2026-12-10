@@ -79,6 +79,17 @@
       pointer-events: none;
     }
 
+    /* Modalità schermo pulito (tasto TAB) */
+    body.hud-hidden .hud-ui-layer {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+
+    .hud-ui-layer {
+      transition: opacity 0.22s ease;
+    }
+
     /* Scrollbar tecnica minimale */
     ::-webkit-scrollbar {
       width: 4px;
@@ -118,15 +129,15 @@
       animation: pulse-amber 2.4s infinite ease-in-out;
     }
 
-    /* Effetto Flash Piegatura Holtzman */
+    /* Effetto Flash Piegatura Holtzman & Ingresso Atmosferico */
     #fold-flash {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(186, 230, 253, 0.95) 0%, rgba(56, 189, 248, 0.45) 45%, rgba(5, 7, 10, 0) 80%);
+      background: radial-gradient(circle at center, rgba(186, 230, 253, 0.96) 0%, rgba(56, 189, 248, 0.58) 48%, rgba(5, 7, 10, 0.92) 95%);
       opacity: 0;
       pointer-events: none;
       z-index: 50;
-      transition: opacity 0.25s ease-out;
+      transition: opacity 0.22s ease-out;
     }
 
     /* Angoli mirino tecnologico */
@@ -180,23 +191,23 @@
   <div id="canvas-container"></div>
 
   <!-- Griglia ottica HUD -->
-  <div class="fixed inset-0 hud-grid-overlay z-[2]"></div>
+  <div class="fixed inset-0 hud-grid-overlay z-[2] hud-ui-layer"></div>
 
   <!-- Livello Etichette Proiettate 2D -->
-  <div id="labels-layer" class="fixed inset-0 pointer-events-none z-[4] overflow-hidden"></div>
+  <div id="labels-layer" class="fixed inset-0 pointer-events-none z-[4] overflow-hidden hud-ui-layer"></div>
 
   <!-- Tooltip Rotta al passaggio del mouse -->
-  <div id="route-tooltip" class="fixed pointer-events-none z-30 hidden -translate-x-1/2 -translate-y-full pb-2">
+  <div id="route-tooltip" class="fixed pointer-events-none z-30 hidden -translate-x-1/2 -translate-y-full pb-2 hud-ui-layer">
     <div class="px-2.5 py-1 rounded border border-emerald-400/80 bg-panelSolid/95 text-emerald-300 font-mono text-[11px] font-semibold tracking-wide whitespace-nowrap shadow-xl">
       <span id="route-tooltip-text"></span>
     </div>
   </div>
 
-  <!-- Flash ottico salto Holtzman -->
+  <!-- Flash ottico salto Holtzman e transizione atmosferica -->
   <div id="fold-flash"></div>
 
   <!-- BARRA SUPERIORE TELEMETRIA E CONTROLLI OTTICI -->
-  <header class="fixed top-0 left-0 right-0 z-20 p-2 sm:p-3 pointer-events-none flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2">
+  <header class="fixed top-0 left-0 right-0 z-20 p-2 sm:p-3 pointer-events-none flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 hud-ui-layer">
     
     <!-- Identificativo Plancia Gilda -->
     <div class="pointer-events-auto bg-panel backdrop-blur-md border border-borderTech rounded px-3 py-2 flex items-center justify-between gap-4 corner-bracket">
@@ -217,7 +228,7 @@
               Mappa Stellare dell'Impero di Dune
             </h1>
             <span class="px-2 py-0.5 rounded-full border border-amberGuild/60 bg-amberDim font-mono text-[10px] font-semibold tracking-wider text-amberGuild">
-              v2.0
+              v2.1
             </span>
           </div>
           <p class="font-mono text-[10px] tracking-[0.14em] text-amberGuild/90 uppercase">
@@ -271,7 +282,7 @@
           <span id="ambience-led" class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
           Ambience
         </button>
-        <button id="toggle-audio" class="px-2 py-1 rounded border border-slate-600/80 bg-slate-900/60 text-slate-300 hover:border-amberGuild transition uppercase flex items-center gap-1.5" title="Attiva o disattiva risonanza acustica motore Holtzman">
+        <button id="toggle-audio" class="px-2 py-1 rounded border border-slate-600/80 bg-slate-900/60 text-slate-300 hover:border-amberGuild transition uppercase flex items-center gap-1.5" title="Attiva o disattiva risonanza acustica motori">
           <span id="audio-led" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           Audio
         </button>
@@ -293,7 +304,7 @@
   </header>
 
   <!-- INDICATORE SISTEMA ATTUALE E TELEMETRIA ORBITALE (In alto a sinistra sotto header) -->
-  <aside class="fixed top-[104px] lg:top-[68px] left-2 sm:left-3 z-10 pointer-events-none max-w-[280px] sm:max-w-[320px]">
+  <aside class="fixed top-[104px] lg:top-[68px] left-2 sm:left-3 z-10 pointer-events-none max-w-[280px] sm:max-w-[320px] hud-ui-layer">
     <div class="pointer-events-auto bg-panel backdrop-blur-md border border-borderTech rounded p-2.5 sm:p-3 corner-bracket">
       <div class="flex items-center justify-between border-b border-borderTech pb-1.5 mb-2">
         <span class="font-mono text-[10px] tracking-[0.15em] text-slate-400 uppercase">Posizione Attuale</span>
@@ -333,7 +344,7 @@
   </aside>
 
   <!-- QUADRANTE ANALOGICO / VETTORIALE DI NAVIGAZIONE (In basso a sinistra su desktop) -->
-  <aside class="hidden md:block fixed bottom-3 left-3 z-10 pointer-events-none">
+  <aside class="hidden md:block fixed bottom-3 left-3 z-10 pointer-events-none hud-ui-layer">
     <div class="pointer-events-auto bg-panel backdrop-blur-md border border-borderTech rounded p-3 w-[250px] corner-bracket">
       <div class="flex items-center justify-between mb-2">
         <span class="font-mono text-[10px] tracking-[0.15em] text-slate-400 uppercase">Bussola Galattica</span>
@@ -376,13 +387,13 @@
       </div>
       <div class="mt-2 pt-1.5 border-t border-borderTech font-mono text-[9px] text-slate-400 flex justify-between">
         <span>CLIC: SELEZIONA</span>
-        <span>TRASCINA: RUOTA</span>
+        <span>TAB: NASCONDI HUD</span>
       </div>
     </div>
   </aside>
 
   <!-- CONSOLE DI NAVIGAZIONE DELLA GILDA SPAZIALE (Destra su desktop, cassetto su mobile) -->
-  <aside id="guild-console" class="fixed bottom-0 right-0 lg:top-[68px] lg:bottom-3 lg:right-3 z-20 w-full lg:w-[390px] max-h-[78vh] lg:max-h-none flex flex-col bg-panelSolid/95 lg:bg-panel backdrop-blur-xl border-t lg:border border-borderTech lg:rounded shadow-2xl transition-transform duration-300 ease-out">
+  <aside id="guild-console" class="fixed bottom-0 right-0 lg:top-[68px] lg:bottom-3 lg:right-3 z-20 w-full lg:w-[390px] max-h-[78vh] lg:max-h-none flex flex-col bg-panelSolid/95 lg:bg-panel backdrop-blur-xl border-t lg:border border-borderTech lg:rounded shadow-2xl transition-transform duration-300 ease-out hud-ui-layer">
     
     <!-- Intestazione Console -->
     <div class="px-3.5 py-2.5 border-b border-borderTech flex items-center justify-between shrink-0 bg-slate-900/60">
@@ -512,7 +523,7 @@
   </aside>
 
   <!-- MODALE ISTRUZIONI SEMITRASPARENTE -->
-  <div id="instructions-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45 backdrop-blur-sm">
+  <div id="instructions-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45 backdrop-blur-sm hud-ui-layer">
     <div class="w-full max-w-2xl max-h-[85vh] flex flex-col rounded border border-amberGuild/70 shadow-2xl corner-bracket" style="background-color: rgba(10, 14, 21, 0.65); backdrop-filter: blur(12px);">
       
       <div class="px-4 py-3 border-b border-borderTech flex items-center justify-between shrink-0">
@@ -531,12 +542,14 @@
         
         <section class="space-y-1.5">
           <h3 class="font-mono text-xs font-semibold tracking-wider text-cyanHoltzman uppercase">
-            1. Navigazione Ottica nello Spazio 3D e Orbita Planetaria
+            1. Navigazione Ottica, Orbita Planetaria e Atterraggio (360° &times; 180°)
           </h3>
           <ul class="space-y-1 text-slate-300 list-disc pl-4">
-            <li><strong class="text-slate-100">Rotazione orbitale:</strong> Tieni premuto il tasto sinistro del mouse (o trascina con un dito su schermi touch) per ruotare attorno al sistema o al pianeta attuale.</li>
-            <li><strong class="text-slate-100">Zoom:</strong> Usa la rotella del mouse, il gesto <em>pinch-to-zoom</em> oppure lo slider nella <em>Bussola Galattica</em> in basso a sinistra. Attivando <strong>Galassia</strong> puoi allontanare la visuale fino a abbracciare l'intera Via Lattea.</li>
-            <li><strong class="text-slate-100">Orbita Pianeta:</strong> Premi il pulsante <strong>Orbita Pianeta</strong> (o clicca sul pianeta principale nella vista locale) per entrare in orbita ravvicinata sopra il pianeta principale del sistema (superficie procedurale, rilievi, nuvole e atmosfera). Premi <strong>Vista Sistema</strong> o esegui uno zoom-out per tornare alla panoramica stellare.</li>
+            <li><strong class="text-slate-100">Rotazione visuale:</strong> Tieni premuto il tasto sinistro del mouse (o trascina con un dito su schermi touch) per ruotare attorno al sistema, al pianeta in orbita oppure guardarti intorno a 360° &times; 180° una volta atterrato sulla superficie.</li>
+            <li><strong class="text-slate-100">Zoom:</strong> Usa la rotella del mouse, il gesto <em>pinch-to-zoom</em> oppure lo slider nella <em>Bussola Galattica</em>. Attivando <strong>Galassia</strong> puoi allontanare la visuale fino all'intera Via Lattea.</li>
+            <li><strong class="text-cyanHoltzman">Orbita Pianeta:</strong> Premi <strong>Orbita Pianeta</strong> (o clicca direttamente sul pianeta principale nella vista locale) per entrare in orbita ravvicinata e osservarne superficie procedurale, rilievi, nuvole e atmosfera.</li>
+            <li><strong class="text-emerald-400">Atterra &amp; Decolla:</strong> Quando sei sufficientemente vicino al pianeta principale, si abilita il pulsante <strong>Atterra</strong>: avviando la discesa atmosferica (con propulsori e rientro acustico) atterri sulla superficie, dove puoi scorrere ciclicamente i diversi siti tramite <strong>Scena precedente</strong> e <strong>Scena successiva</strong>. Premi <strong>Decolla</strong> per riaccendere i motori e tornare in orbita.</li>
+            <li><strong class="text-amberGuild">Modalità Schermo Pulito (Tasto TAB):</strong> Premi il tasto <strong>TAB</strong> della tastiera in qualsiasi momento per nascondere completamente tutti i pannelli, i pulsanti e le etichette; premilo nuovamente per farli ricomparire.</li>
           </ul>
         </section>
 
@@ -546,11 +559,11 @@
           </h3>
           <ul class="space-y-1 text-slate-300 list-disc pl-4">
             <li><strong class="text-amberGuild">Scala:</strong> Commuta tra proiezione <em>Logaritmica</em> (navigabile) e <em>Lineare Reale</em>.</li>
-            <li><strong class="text-amberGuild">Settori:</strong> Mostra o nasconde la griglia equatoriale e le linee verticali che indicano l'elevazione (Declinazione) delle stelle.</li>
+            <li><strong class="text-amberGuild">Settori:</strong> Mostra o nasconde la griglia equatoriale e le linee verticali di Declinazione.</li>
             <li><strong class="text-emerald-400">Rotte:</strong> Visualizza le rotte commerciali della Gilda in verde. Passando il cursore su una rotta collegata al sistema attuale ne vedi gli estremi; cliccandola selezioni subito la destinazione opposta.</li>
             <li><strong class="text-cyanHoltzman">Catalogo HR &amp; Galassia:</strong> Attiva le stelle del <em>Yale Bright Star Catalogue</em> e la struttura a spirale della Via Lattea con il settore attuale evidenziato.</li>
             <li><strong class="text-amberGuild">Etichette &amp; Pianeti:</strong> Mostrano le distanze relative dal sistema attuale (occultate dietro stelle e pianeti in primo piano) e i corpi orbitanti locali (<code>ORB.n</code> e <code>SAT.n</code>).</li>
-            <li><strong class="text-slate-100">Ambience &amp; Audio:</strong> Attiva il sottofondo sonoro spaziale (<code>background.mp3</code>) e gli effetti acustici della piegatura Holtzman.</li>
+            <li><strong class="text-slate-100">Ambience &amp; Audio:</strong> Attiva il sottofondo sonoro spaziale (<code>background.mp3</code>) e la sintesi acustica dei propulsori di atterraggio/decollo e dei motori Holtzman.</li>
           </ul>
         </section>
 
@@ -569,14 +582,14 @@
   </div>
 
   <!-- BANNER NOTIFICA STILE PLANCIA (Sostituisce alert) -->
-  <div id="hud-toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-300">
+  <div id="hud-toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-300 hud-ui-layer">
     <div class="bg-panelSolid border border-amberGuild px-4 py-2 rounded shadow-xl font-mono text-xs text-amberGuild tracking-wider uppercase">
       <span id="hud-toast-text">SISTEMA RAGGIUNTO</span>
     </div>
   </div>
 
   <!-- BARRA DISCRETA NAVIGAZIONE CICLICA PANORAMI SUPERFICIE -->
-  <div id="surface-pano-nav" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 hidden pointer-events-auto">
+  <div id="surface-pano-nav" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 hidden pointer-events-auto hud-ui-layer">
     <div class="bg-panel/90 backdrop-blur-md border border-borderTech rounded px-2.5 py-1.5 shadow-xl flex items-center gap-2.5 font-mono text-[11px]">
       <button id="btn-prev-pano" class="px-2.5 py-1 rounded border border-slate-600/80 bg-slate-900/70 text-slate-200 hover:border-amberGuild hover:text-amberGuild active:scale-95 transition uppercase tracking-wider" title="Scena precedente">
         &lsaquo; Scena precedente
@@ -2121,7 +2134,10 @@
     }
 
     /**
-     * MOTORE ACUSTICO WEB AUDIO API (Effetto risonanza motori Holtzman) + Traccia Ambience (background.mp3)
+     * MOTORE ACUSTICO WEB AUDIO API:
+     * - Risonanza motori Holtzman per salti iperspaziali
+     * - Propulsori atmosferici e retro-razzi realistici per atterraggio e decollo
+     * - Traccia Ambience (background.mp3)
      */
     class HoltzmanAudioEngine {
       constructor() {
@@ -2152,6 +2168,21 @@
         } else {
           this.bgAudio.pause();
         }
+      }
+
+      createBrownNoiseBuffer(durationSec) {
+        const sampleRate = this.ctx.sampleRate;
+        const length = Math.max(1, Math.floor(sampleRate * durationSec));
+        const buffer = this.ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          // Rumore marrone filtrato con lieve modulazione di combustione
+          lastOut = (lastOut + 0.032 * white) / 1.032;
+          data[i] = Math.max(-1, Math.min(1, lastOut * 3.4));
+        }
+        return buffer;
       }
 
       playSelectClick() {
@@ -2188,6 +2219,161 @@
 
         noise.start(now);
         noise.stop(now + duration);
+      }
+
+      /**
+       * Sintetizza il rombo realistico della discesa atmosferica e dei retro-razzi di frenata
+       */
+      playLandingThrust(durationSec = 2.6) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const totalDur = durationSec + 0.25;
+
+        // 1. Turbolenza aerodinamica d'ingresso atmosferico + getto propulsore principale
+        const noiseSrc = this.ctx.createBufferSource();
+        noiseSrc.buffer = this.createBrownNoiseBuffer(totalDur);
+
+        const lpFilter = this.ctx.createBiquadFilter();
+        lpFilter.type = 'lowpass';
+        lpFilter.frequency.setValueAtTime(110, now);
+        lpFilter.frequency.exponentialRampToValueAtTime(520, now + durationSec * 0.55);
+        lpFilter.frequency.exponentialRampToValueAtTime(240, now + durationSec * 0.88);
+        lpFilter.frequency.exponentialRampToValueAtTime(85, now + totalDur);
+
+        const aeroBand = this.ctx.createBiquadFilter();
+        aeroBand.type = 'bandpass';
+        aeroBand.frequency.setValueAtTime(180, now);
+        aeroBand.frequency.exponentialRampToValueAtTime(680, now + durationSec * 0.6);
+        aeroBand.frequency.exponentialRampToValueAtTime(140, now + totalDur);
+        aeroBand.Q.setValueAtTime(0.85, now);
+
+        const thrustGain = this.ctx.createGain();
+        thrustGain.gain.setValueAtTime(0.001, now);
+        thrustGain.gain.linearRampToValueAtTime(0.32, now + 0.35);
+        thrustGain.gain.linearRampToValueAtTime(0.46, now + durationSec * 0.65);
+        thrustGain.gain.linearRampToValueAtTime(0.38, now + durationSec * 0.90);
+        thrustGain.gain.exponentialRampToValueAtTime(0.001, now + totalDur);
+
+        noiseSrc.connect(lpFilter);
+        noiseSrc.connect(aeroBand);
+        lpFilter.connect(thrustGain);
+        aeroBand.connect(thrustGain);
+        thrustGain.connect(this.ctx.destination);
+
+        // 2. Risonanza sub-armonica delle camere di combustione (retro-razzi di decelerazione)
+        const rumbleOsc = this.ctx.createOscillator();
+        rumbleOsc.type = 'sawtooth';
+        rumbleOsc.frequency.setValueAtTime(42, now);
+        rumbleOsc.frequency.linearRampToValueAtTime(64, now + durationSec * 0.55);
+        rumbleOsc.frequency.exponentialRampToValueAtTime(34, now + totalDur);
+
+        const rumbleSub = this.ctx.createOscillator();
+        rumbleSub.type = 'triangle';
+        rumbleSub.frequency.setValueAtTime(29, now);
+        rumbleSub.frequency.linearRampToValueAtTime(46, now + durationSec * 0.6);
+        rumbleSub.frequency.exponentialRampToValueAtTime(24, now + totalDur);
+
+        const rumbleFilter = this.ctx.createBiquadFilter();
+        rumbleFilter.type = 'lowpass';
+        rumbleFilter.frequency.setValueAtTime(125, now);
+
+        const rumbleGain = this.ctx.createGain();
+        rumbleGain.gain.setValueAtTime(0.001, now);
+        rumbleGain.gain.linearRampToValueAtTime(0.22, now + 0.3);
+        rumbleGain.gain.setValueAtTime(0.24, now + durationSec * 0.78);
+        rumbleGain.gain.exponentialRampToValueAtTime(0.001, now + totalDur);
+
+        rumbleOsc.connect(rumbleFilter);
+        rumbleSub.connect(rumbleFilter);
+        rumbleFilter.connect(rumbleGain);
+        rumbleGain.connect(this.ctx.destination);
+
+        noiseSrc.start(now);
+        rumbleOsc.start(now);
+        rumbleSub.start(now);
+        noiseSrc.stop(now + totalDur);
+        rumbleOsc.stop(now + totalDur);
+        rumbleSub.stop(now + totalDur);
+      }
+
+      /**
+       * Sintetizza l'ignizione, la spinta crescente e l'uscita atmosferica durante il decollo
+       */
+      playTakeoffThrust(durationSec = 2.6) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const totalDur = durationSec + 0.2;
+
+        // 1. Getto propulsivo principale ad alta pressione con spinta crescente
+        const noiseSrc = this.ctx.createBufferSource();
+        noiseSrc.buffer = this.createBrownNoiseBuffer(totalDur);
+
+        const lpFilter = this.ctx.createBiquadFilter();
+        lpFilter.type = 'lowpass';
+        lpFilter.frequency.setValueAtTime(95, now);
+        lpFilter.frequency.exponentialRampToValueAtTime(640, now + durationSec * 0.52);
+        lpFilter.frequency.exponentialRampToValueAtTime(210, now + totalDur);
+
+        const roarBand = this.ctx.createBiquadFilter();
+        roarBand.type = 'bandpass';
+        roarBand.frequency.setValueAtTime(140, now);
+        roarBand.frequency.exponentialRampToValueAtTime(520, now + durationSec * 0.55);
+        roarBand.frequency.exponentialRampToValueAtTime(160, now + totalDur);
+        roarBand.Q.setValueAtTime(0.75, now);
+
+        const thrustGain = this.ctx.createGain();
+        // Transiente d'accensione rapido seguito da piena potenza e spegnimento in orbita
+        thrustGain.gain.setValueAtTime(0.001, now);
+        thrustGain.gain.linearRampToValueAtTime(0.44, now + 0.18);
+        thrustGain.gain.linearRampToValueAtTime(0.50, now + durationSec * 0.62);
+        thrustGain.gain.exponentialRampToValueAtTime(0.001, now + totalDur);
+
+        noiseSrc.connect(lpFilter);
+        noiseSrc.connect(roarBand);
+        lpFilter.connect(thrustGain);
+        roarBand.connect(thrustGain);
+        thrustGain.connect(this.ctx.destination);
+
+        // 2. Turbina di spinta e risonanza strutturale dello scafo in salita
+        const turbineOsc = this.ctx.createOscillator();
+        turbineOsc.type = 'sawtooth';
+        turbineOsc.frequency.setValueAtTime(34, now);
+        turbineOsc.frequency.exponentialRampToValueAtTime(76, now + durationSec * 0.65);
+        turbineOsc.frequency.exponentialRampToValueAtTime(48, now + totalDur);
+
+        const subBassOsc = this.ctx.createOscillator();
+        subBassOsc.type = 'sine';
+        subBassOsc.frequency.setValueAtTime(28, now);
+        subBassOsc.frequency.linearRampToValueAtTime(52, now + durationSec * 0.55);
+        subBassOsc.frequency.exponentialRampToValueAtTime(30, now + totalDur);
+
+        const engineLp = this.ctx.createBiquadFilter();
+        engineLp.type = 'lowpass';
+        engineLp.frequency.setValueAtTime(145, now);
+
+        const engineGain = this.ctx.createGain();
+        engineGain.gain.setValueAtTime(0.001, now);
+        engineGain.gain.linearRampToValueAtTime(0.28, now + 0.16);
+        engineGain.gain.setValueAtTime(0.26, now + durationSec * 0.65);
+        engineGain.gain.exponentialRampToValueAtTime(0.001, now + totalDur);
+
+        turbineOsc.connect(engineLp);
+        subBassOsc.connect(engineLp);
+        engineLp.connect(engineGain);
+        engineGain.connect(this.ctx.destination);
+
+        noiseSrc.start(now);
+        turbineOsc.start(now);
+        subBassOsc.start(now);
+        noiseSrc.stop(now + totalDur);
+        turbineOsc.stop(now + totalDur);
+        subBassOsc.stop(now + totalDur);
       }
 
       playHoltzmanFold(durationSec = 2.6) {
@@ -2263,18 +2449,23 @@
         this.showGalaxy = false;
         this.showLabels = true;
         this.showPlanetLabels = true;
+        this.hudHidden = false;
 
         // Stato modalità orbita ravvicinata sul pianeta principale
         this.isPlanetOrbitView = false;
         this.featuredPlanetMesh = null;
 
-        // Stato atterraggio e visualizzazione superficie panoramica 360° x 180°
+        // Stato atterraggio, decollo e visualizzazione superficie panoramica 360° x 180°
         this.isLanding = false;
         this.isTakingOff = false;
         this.landingProgress = 0;
-        this.landingDuration = 2.4;
+        this.landingDuration = 2.6;
+        this.takeoffDuration = 2.6;
+        this.takeoffReturnToOverview = false;
         this.landingStartRadius = 2.35;
         this.isSurfaceView = false;
+        this.surfaceTextureReady = false;
+        this.pendingSurfaceSys = null;
         this.currentPanoramaIndex = 0;
         this.panoFadeAnimationId = null;
         this.surfaceYaw = 0;
@@ -3474,7 +3665,7 @@
       updatePlanetOrbitButtonUI() {
         const btn = document.getElementById('btn-planet-orbit');
         if (!btn) return;
-        if (this.isSurfaceView) {
+        if (this.isSurfaceView || this.isLanding || this.isTakingOff) {
           btn.disabled = true;
           btn.classList.add('opacity-40', 'cursor-not-allowed');
           return;
@@ -3496,7 +3687,7 @@
 
         if (this.isLanding || this.isTakingOff || this.isJumping) {
           btn.disabled = true;
-          btn.textContent = this.isTakingOff ? 'Decollo...' : 'Discesa...';
+          btn.textContent = this.isTakingOff ? 'Decollo...' : (this.isLanding ? 'Discesa...' : 'Salto...');
           btn.className = 'px-2 py-1 rounded border border-amberGuild/50 bg-amberDim text-amberGuild transition uppercase font-semibold opacity-70 cursor-not-allowed';
           return;
         }
@@ -3504,7 +3695,7 @@
         if (this.isSurfaceView) {
           btn.disabled = false;
           btn.textContent = 'Decolla';
-          btn.title = 'Decolla dalla superficie e torna in orbita planetaria';
+          btn.title = 'Accendi i propulsori di salita, decolla dalla superficie e torna in orbita planetaria';
           btn.className = 'px-2 py-1 rounded border border-amberGuild bg-amberDim text-amberGuild hover:bg-amberGuild/30 transition uppercase font-semibold';
           return;
         }
@@ -3641,7 +3832,7 @@
         return new THREE.CanvasTexture(canvas);
       }
 
-      loadPlanetSurfacePanorama(sys, panoIdx = 0, withFade = false) {
+      loadPlanetSurfacePanorama(sys, panoIdx = 0, withFade = false, onReady = null) {
         const panoramas = this.getPanoramasForSystem(sys.id);
         const safeIdx = ((panoIdx % panoramas.length) + panoramas.length) % panoramas.length;
         this.currentPanoramaIndex = safeIdx;
@@ -3658,6 +3849,8 @@
             }
             this.surfaceSphereMesh.material.map = tex;
             this.surfaceSphereMesh.material.needsUpdate = true;
+            this.surfaceTextureReady = true;
+            if (typeof onReady === 'function') onReady();
           };
 
           if (!withFade || !this.isSurfaceView) {
@@ -3723,11 +3916,21 @@
         this.isLanding = true;
         this.landingProgress = 0;
         this.landingStartRadius = this.spherical.radius;
+        this.surfaceTextureReady = false;
+        this.pendingSurfaceSys = curSys;
         this.clearRouteHover();
+        this.updatePlanetOrbitButtonUI();
         this.updateLandButtonState();
 
+        // Avvia subito il suono dei motori e retro-razzi d'ingresso atmosferico
+        this.audio.playLandingThrust(this.landingDuration);
+
         // Precarica subito la texture panoramica del pianeta durante la discesa
-        this.loadPlanetSurfacePanorama(curSys, 0);
+        this.loadPlanetSurfacePanorama(curSys, 0, false, () => {
+          if (this.isLanding && this.landingProgress >= 1 && this.pendingSurfaceSys) {
+            this.enterSurfacePanoramaView(this.pendingSurfaceSys);
+          }
+        });
 
         const statusLabel = document.getElementById('engine-status-label');
         if (statusLabel) {
@@ -3738,9 +3941,17 @@
 
       enterSurfacePanoramaView(sys) {
         this.isLanding = false;
+        this.pendingSurfaceSys = null;
         this.isSurfaceView = true;
 
-        // Nascondi gli oggetti spaziali lasciando visibile esclusivamente la sfera panoramica 360° x 180°
+        // Mantieni attivo il velo atmosferico mentre si commuta la scena WebGL così la mappa stellare non appare mai
+        const flash = document.getElementById('fold-flash');
+        if (flash) {
+          flash.style.transition = 'none';
+          flash.style.opacity = '1';
+        }
+
+        // Nascondi tutti gli oggetti spaziali lasciando visibile esclusivamente la sfera panoramica 360° x 180°
         this.coreSystemsGroup.visible = false;
         this.localSystemGroup.visible = false;
         this.routesGroup.visible = false;
@@ -3765,6 +3976,25 @@
         this.camera.fov = 68;
         this.camera.updateProjectionMatrix();
 
+        const lookDir = new THREE.Vector3(
+          Math.cos(this.surfacePitch) * Math.sin(this.surfaceYaw),
+          Math.sin(this.surfacePitch),
+          Math.cos(this.surfacePitch) * Math.cos(this.surfaceYaw)
+        );
+        this.camera.lookAt(lookDir);
+
+        // Forza il rendering immediato della sfera panoramica prima di dissolvere il velo atmosferico
+        this.renderer.render(this.scene, this.camera);
+
+        if (flash) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              flash.style.transition = 'opacity 0.42s ease-out';
+              flash.style.opacity = '0';
+            });
+          });
+        }
+
         const statusLabel = document.getElementById('engine-status-label');
         if (statusLabel) {
           statusLabel.textContent = 'IN SUPERFICIE';
@@ -3785,16 +4015,24 @@
         if (!this.isSurfaceView || this.isTakingOff) return;
 
         this.isTakingOff = true;
+        this.takeoffReturnToOverview = returnToSystemOverview;
         this.landingProgress = 0;
+        this.updatePlanetOrbitButtonUI();
         this.updateLandButtonState();
 
-        const flash = document.getElementById('fold-flash');
-        if (flash) {
-          flash.style.opacity = '0.55';
-          setTimeout(() => { flash.style.opacity = '0'; }, 180);
-        }
+        // Nascondi subito la barra dei panorami di superficie e avvia l'ignizione dei motori di decollo
+        const navEl = document.getElementById('surface-pano-nav');
+        if (navEl) navEl.classList.add('hidden');
+        this.audio.playTakeoffThrust(this.takeoffDuration);
 
-        // Ripristina la scena spaziale
+        const statusLabel = document.getElementById('engine-status-label');
+        if (statusLabel) {
+          statusLabel.textContent = 'ACCENSIONE PROPULSORI...';
+          statusLabel.className = 'font-mono text-[10px] tracking-wider text-amberGuild uppercase animate-pulse';
+        }
+      }
+
+      completeTakeoffToOrbit() {
         this.surfaceSphereMesh.visible = false;
         this.coreSystemsGroup.visible = true;
         this.localSystemGroup.visible = true;
@@ -3810,7 +4048,7 @@
         this.camera.updateProjectionMatrix();
 
         const curSys = STAR_SYSTEMS_MAP.get(this.currentSystemId);
-        if (returnToSystemOverview || !this.featuredPlanetMesh) {
+        if (this.takeoffReturnToOverview || !this.featuredPlanetMesh) {
           this.isPlanetOrbitView = false;
           if (curSys) {
             const sysPos = this.getSystemWorldPosition(curSys);
@@ -3825,7 +4063,7 @@
           this.featuredPlanetMesh.getWorldPosition(planetWorldPos);
           this.cameraTarget.copy(planetWorldPos);
           this.desiredTarget.copy(planetWorldPos);
-          this.spherical.radius = 1.15;
+          this.spherical.radius = 1.05;
           this.desiredSpherical.radius = 2.35;
           this.spherical.phi = Math.PI * 0.44;
           this.desiredSpherical.phi = Math.PI * 0.44;
@@ -3860,6 +4098,14 @@
         if (curSys) {
           const cleanName = curSys.planet.split(' [')[0].toUpperCase();
           this.showToast(`DECOLLO COMPLETATO: IN ORBITA ATTORNO A ${cleanName}`);
+        }
+      }
+
+      toggleHudVisibility() {
+        this.hudHidden = !this.hudHidden;
+        document.body.classList.toggle('hud-hidden', this.hudHidden);
+        if (this.hudHidden) {
+          this.clearRouteHover();
         }
       }
 
@@ -4087,7 +4333,12 @@
           });
         }
         window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeInstructions();
+          if (e.key === 'Escape') {
+            closeInstructions();
+          } else if (e.key === 'Tab') {
+            e.preventDefault();
+            this.toggleHudVisibility();
+          }
         });
       }
 
@@ -4152,7 +4403,8 @@
         if (!sys) return;
 
         if (this.isSurfaceView) {
-          this.executeTakeoff(true);
+          this.takeoffReturnToOverview = true;
+          this.completeTakeoffToOrbit();
         }
 
         this.currentSystemId = systemId;
@@ -4283,7 +4535,8 @@
         if (this.isJumping || !this.selectedTargetId || this.selectedTargetId === this.currentSystemId) return;
 
         if (this.isSurfaceView) {
-          this.executeTakeoff(true);
+          this.takeoffReturnToOverview = true;
+          this.completeTakeoffToOrbit();
         }
 
         const currentSys = STAR_SYSTEMS_MAP.get(this.currentSystemId);
@@ -4377,7 +4630,7 @@
           const mesh = this.systemMeshes.get(sys.id);
           if (!el || !mesh) return;
 
-          if (!this.showLabels || this.isSurfaceView || this.isLanding) {
+          if (!this.showLabels || this.isSurfaceView || this.isLanding || this.isTakingOff || this.hudHidden) {
             el.style.display = 'none';
             return;
           }
@@ -4405,7 +4658,7 @@
           }
         });
 
-        const isNearSystem = this.spherical.radius < 62 && !this.isJumping && !this.isSurfaceView && !this.isLanding;
+        const isNearSystem = this.spherical.radius < 62 && !this.isJumping && !this.isSurfaceView && !this.isLanding && !this.isTakingOff && !this.hudHidden;
         this.localPlanetMeshes.forEach((pMesh, idx) => {
           const el = this.planetLabelElements[idx];
           if (!el) return;
@@ -4478,6 +4731,49 @@
           this.bscSelectionRing.scale.set(s, s, 1);
         }
 
+        // 2a. Sequenza animata di decollo dalla superficie verso l'orbita
+        if (this.isTakingOff) {
+          this.landingProgress += dt / this.takeoffDuration;
+          const t = Math.min(1, this.landingProgress);
+          const ease = t * t * (3 - 2 * t);
+
+          // Durante la salita atmosferica in superficie, inclina gradualmente lo sguardo verso lo zenit
+          const pitchLift = THREE.MathUtils.lerp(this.surfacePitch, Math.PI * 0.42, ease);
+          this.camera.position.set(0, 0, 0);
+          const lookDir = new THREE.Vector3(
+            Math.cos(pitchLift) * Math.sin(this.surfaceYaw),
+            Math.sin(pitchLift),
+            Math.cos(pitchLift) * Math.cos(this.surfaceYaw)
+          );
+          this.camera.lookAt(lookDir);
+
+          this.camera.fov = 68 - ease * 16;
+          this.camera.updateProjectionMatrix();
+
+          const flash = document.getElementById('fold-flash');
+          if (flash && t > 0.58) {
+            const ascentVeil = Math.min(1.0, ((t - 0.58) / 0.42) * 1.0);
+            flash.style.transition = 'none';
+            flash.style.opacity = ascentVeil.toFixed(2);
+          }
+
+          if (t >= 1) {
+            this.completeTakeoffToOrbit();
+            if (flash) {
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  flash.style.transition = 'opacity 0.45s ease-out';
+                  flash.style.opacity = '0';
+                });
+              });
+            }
+          }
+
+          this.updateProjectedLabels();
+          this.renderer.render(this.scene, this.camera);
+          return;
+        }
+
         // 2b. Visualizzazione superficie planetaria panoramica 360° x 180° (sola rotazione da centro sfera)
         if (this.isSurfaceView) {
           this.surfaceYaw = THREE.MathUtils.lerp(this.surfaceYaw, this.desiredSurfaceYaw, 0.16);
@@ -4528,8 +4824,9 @@
           this.camera.updateProjectionMatrix();
 
           const flash = document.getElementById('fold-flash');
-          if (flash && t > 0.72) {
-            const atmosFade = Math.min(0.88, ((t - 0.72) / 0.28) * 0.88);
+          if (flash && t > 0.65) {
+            const atmosFade = Math.min(1.0, ((t - 0.65) / 0.32) * 1.0);
+            flash.style.transition = 'none';
             flash.style.opacity = atmosFade.toFixed(2);
           }
 
@@ -4537,14 +4834,8 @@
           this.camera.position.copy(this.cameraTarget).add(offset);
           this.camera.lookAt(this.cameraTarget);
 
-          if (t >= 1) {
-            const curSys = STAR_SYSTEMS_MAP.get(this.currentSystemId);
-            if (curSys) {
-              this.enterSurfacePanoramaView(curSys);
-            }
-            if (flash) {
-              setTimeout(() => { flash.style.opacity = '0'; }, 180);
-            }
+          if (t >= 1 && this.surfaceTextureReady && this.pendingSurfaceSys) {
+            this.enterSurfacePanoramaView(this.pendingSurfaceSys);
           }
 
           this.updateProjectedLabels();
@@ -4586,6 +4877,7 @@
 
             const flash = document.getElementById('fold-flash');
             if (flash) {
+              flash.style.transition = 'opacity 0.22s ease-out';
               flash.style.opacity = '0.85';
               setTimeout(() => { flash.style.opacity = '0'; }, 120);
             }

@@ -16,7 +16,9 @@ Applicazione web interattiva in 3D che simula la plancia di navigazione di un in
 
 * **Meccanica orbitale completa e gerarchia satellitare**: Visualizzazione ravvicinata dei pianeti in orbita prograda attorno alla propria stella — inclusi tutti i pianeti interni coerenti con l'ordine orbitale dichiarato nella lore (ad esempio *Arrakis* 3° pianeta di Canopus, *Richese* 4° pianeta di Eridani, *Bela Tegeuse* 5° pianeta di Kuentsing, *Ix* 9° pianeta di Alkalurops e *Wallach IX* 9° pianeta di Laoujin) — e dei relativi satelliti naturali attorno al pianeta madre (*Krelln* e *Arvon* attorno ad *Arrakis*, la *Luna* attorno alla *Terra*).
 
-* **Visualizzazione orbitale procedurale e atterraggio panoramico a 360°**: Avvicinandosi al pianeta principale di ciascun sistema è possibile osservarne la superficie generata proceduralmente con rilievi, nuvole e scattering atmosferico, avviare la sequenza di discesa atmosferica tramite il comando **Atterra** ed esplorare la superficie planetaria con proiezione equirettangolare a 360° × 180° (con 4 siti panoramici navigabili ciclicamente per **Arrakis** nella cartella `img/`).
+* **Visualizzazione orbitale procedurale, atterraggio panoramico a 360° e sintesi acustica dei propulsori**: Avvicinandosi al pianeta principale di ciascun sistema è possibile osservarne la superficie generata proceduralmente con rilievi, nuvole e scattering atmosferico, avviare la sequenza di discesa atmosferica tramite il comando **Atterra** (accompagnata da effetti sonori realistici di turbolenza e retro-razzi) ed esplorare la superficie planetaria con proiezione equirettangolare a 360° × 180° (con 4 siti panoramici navigabili ciclicamente per **Arrakis** nella cartella `img/`).
+
+* **Modalità Schermo Pulito (`TAB`)**: Premendo il tasto **TAB** è possibile nascondere o ripristinare istantaneamente tutta l'interfaccia HUD, le etichette e i controlli per ammirare la scena spaziale o planetaria a pieno schermo senza ingombri.
 
 * **Motore di piegatura Holtzman**: Simulazione del salto interstellare a ipervelocità con tunnel particellare, deformazione del campo visivo (FOV) e sintetizzatore acustico Web Audio API con durata calibrata logaritmicamente sulla distanza reale del salto (da 0,5 s a 7,0 s fino a 718 AL; da 7,0 s a 14,0 s oltre 718 AL fino ai confini del catalogo).
 
@@ -29,6 +31,7 @@ Applicazione web interattiva in 3D che simula la plancia di navigazione di un in
    ```
    git clone https://github.com/TagtTheSpellcaster/DuneMap.git
    
+   
    ```
 
 2. Apri il file `index.html` in un browser web moderno (Chrome, Firefox, Edge, Safari) oppure servilo tramite un web server statico mantenendo `background.mp3` e la cartella `img/` (contenente `arrakis01.jpg`, `arrakis02.jpg`, `arrakis03.jpg`, `arrakis04.jpg`) nella stessa directory.
@@ -37,11 +40,13 @@ Applicazione web interattiva in 3D che simula la plancia di navigazione di un in
 
 ### 1. Esplorazione dello spazio 3D, orbita planetaria e atterraggio
 
-* **Rotazione orbitale**: Tieni premuto il tasto sinistro del mouse (o trascina con un dito su schermi touch) e muovi il puntatore per ruotare la visuale attorno al sistema selezionato.
+* **Rotazione orbitale**: Tieni premuto il tasto sinistro del mouse (o trascina con un dito su schermi touch) e muovi il puntatore per ruotare la visuale attorno al sistema selezionato o guardarti intorno a 360° × 180° una volta atterrato sulla superficie.
 
 * **Zoom**: Usa la rotella del mouse, il gesto *pinch-to-zoom* su dispositivi touch oppure il cursore **Zoom** all'interno del quadrante **Bussola Galattica** in basso a sinistra. Quando il livello **Galassia** è attivo, lo zoom-out si estende fino a abbracciare l'intera Via Lattea.
 
-* **Orbita Pianeta e Atterraggio sulla Superficie**: Premi il pulsante **Orbita Pianeta** (oppure clicca direttamente sul pianeta principale nella vista locale) per entrare in orbita ravvicinata. Quando la nave è sufficientemente vicina al pianeta, si attiva il pulsante **Atterra**: premendolo si avvia la discesa atmosferica fino alla sfera panoramica equirettangolare a 360° × 180°, dove puoi guardarti intorno liberamente e scorrere ciclicamente tra le scene disponibili (`SCENA 1 / 4`, ecc.) tramite i pulsanti **Scena precedente** e **Scena successiva**. Premi **Decolla** per tornare in orbita.
+* **Orbita Pianeta e Atterraggio sulla Superficie**: Premi il pulsante **Orbita Pianeta** (oppure clicca direttamente sul pianeta principale nella vista locale) per entrare in orbita ravvicinata. Quando la nave è sufficientemente vicina al pianeta, si attiva il pulsante **Atterra**: premendolo si avvia la discesa atmosferica (con sintesi acustica dei propulsori e rientro atmosferico) fino alla sfera panoramica equirettangolare a 360° × 180°, dove puoi guardarti intorno liberamente e scorrere ciclicamente tra le scene disponibili (`SCENA 1 / 4`, ecc.) tramite i pulsanti **Scena precedente** e **Scena successiva**. Premi **Decolla** per riaccendere i motori di salita e tornare in orbita.
+
+* **Modalità Schermo Pulito (`TAB`)**: Premi il tasto **TAB** della tastiera per nascondere completamente tutti i pannelli, i pulsanti e le etichette; premilo una seconda volta per farli riapparire.
 
 * **Centra vista**: Premi il pulsante **Centra** nella barra superiore per riportare immediatamente la telecamera in orbita ravvicinata attorno al sistema in cui ti trovi.
 
@@ -63,7 +68,7 @@ Applicazione web interattiva in 3D che simula la plancia di navigazione di un in
 
 * **Ambience**: Interruttore (normalmente disattivato all'avvio) che avvia o mette in pausa la riproduzione continua della traccia sonora ambientale `background.mp3`.
 
-* **Audio**: Attiva o disattiva gli effetti sonori sintetizzati dell'interfaccia e la risonanza dei motori Holtzman durante i salti.
+* **Audio**: Attiva o disattiva gli effetti sonori sintetizzati dell'interfaccia, i propulsori di atterraggio e decollo e la risonanza dei motori Holtzman durante i salti.
 
 ### 3. Selezione della destinazione e Salto Holtzman
 
