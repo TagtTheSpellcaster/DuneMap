@@ -70,6 +70,8 @@ Una volta selezionata la meta:
 
 Questo progetto è distribuito sotto licenza **GNU General Public License v3.0 (GPL-3.0)**. Consulta il file `LICENSE` o il testo ufficiale GNU GPL v3.0 per maggiori dettagli.
 
+Il rumore ambientale è la sonificazione dei dati del buco nero di Perseo, realizzato dalla Nasa e scaricato da Wikimedia Commons, quindi rielaborato (passabasso 200 Hz, trasposizione 1 ottava sotto, intorno ai 70 Hz).
+
 ---
 
 Officina degli Enigmi
