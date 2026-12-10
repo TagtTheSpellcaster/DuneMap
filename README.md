@@ -31,6 +31,10 @@ Applicazione web interattiva in 3D che simula la plancia di navigazione di un in
 
 * **Zero dipendenze di build**: Interamente contenuta in `index.html` (accompagnato dal file audio ambientale `background.mp3` e dai panorami nella cartella `img/`) pronta per essere eseguita in qualsiasi browser moderno o pubblicata direttamente tramite GitHub Pages.
 
+* * **Visualizzazione orbitale procedurale, atterraggio panoramico a 360° e sintesi acustica dei propulsori**: Avvicinandosi al pianeta principale di ciascun sistema è possibile osservarne la superficie generata proceduralmente con rilievi, nuvole e scattering atmosferico, avviare la sequenza di discesa atmosferica tramite il comando **Atterra** (accompagnata da effetti sonori realistici di turbolenza e retro-razzi) ed esplorare la superficie planetaria con proiezione equirettangolare a 360° × 180°.
+
+* **Allineamento ciclico orizzontale puro dei panorami**: Ogni immagine equirettangolare in `img/` viene caricata alla piena nitidezza originale, supportando opzionalmente uno spostamento ciclico orizzontale puro (`seamShift`) per centrare il punto di osservazione iniziale.
+
 ## Installazione e avvio
 
 1. Clona o scarica questo repository:
