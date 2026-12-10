@@ -1,4 +1,4 @@
-# Mappa Stellare dell'Impero di Dune — Gilda Spaziale
+# Mappa Stellare dell'Impero di Dune
 
 ![Version](https://img.shields.io/badge/version-2.3-E29A3B?style=flat-square)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)
