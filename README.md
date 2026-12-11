@@ -1,6 +1,6 @@
 # Mappa Stellare dell'Impero di Dune
 
-![Version](https://img.shields.io/badge/version-2.3.1-E29A3B?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.4.1-E29A3B?style=flat-square)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-000000?style=flat-square)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38BDF8?style=flat-square)
@@ -34,6 +34,9 @@ Applicazione web interattiva in 3D che simula la plancia di navigazione di un in
 * * **Visualizzazione orbitale procedurale, atterraggio panoramico a 360° e sintesi acustica dei propulsori**: Avvicinandosi al pianeta principale di ciascun sistema è possibile osservarne la superficie generata proceduralmente con rilievi, nuvole e scattering atmosferico, avviare la sequenza di discesa atmosferica tramite il comando **Atterra** (accompagnata da effetti sonori realistici di turbolenza e retro-razzi) ed esplorare la superficie planetaria con proiezione equirettangolare a 360° × 180°.
 
 * **Allineamento ciclico orizzontale puro dei panorami**: Ogni immagine equirettangolare in `img/` viene caricata alla piena nitidezza originale, supportando opzionalmente uno spostamento ciclico orizzontale puro (`seamShift`) per centrare il punto di osservazione iniziale.
+
+* * **Visualizzatore scene sferiche integrato**: Digitando "viewer" nell'app, si apre un visualizzatore integrato di immagini equirettangolari per valutare fin da subito se un'immagine è adatta alla panoramica all'interno dell'app.
+
 
 ## Installazione e avvio
 
