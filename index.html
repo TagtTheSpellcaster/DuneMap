@@ -234,7 +234,7 @@
               Mappa Stellare dell'Impero di Dune
             </h1>
             <span class="px-2 py-0.5 rounded-full border border-amberGuild/60 bg-amberDim font-mono text-[10px] font-semibold tracking-wider text-amberGuild">
-              v2.4
+              v2.4.1
             </span>
           </div>
           <p class="font-mono text-[10px] tracking-[0.14em] text-amberGuild/90 uppercase">
@@ -1487,12 +1487,6 @@
         { file: 'img/terra02.jpg', label: 'Costa Occidentale — Scogliere sull\'Oceano Silente', seamShift: 0.0 },
         { file: 'img/terra03.jpg', label: 'Vallata delle Vestigia — Memoria del Jihad Butleriano', seamShift: 0.0 },
         { file: 'img/terra04.jpg', label: 'Altopiano Settentrionale — Orizzonte della Culla Umana', seamShift: 0.0 }
-      ],
-      kaitain: [
-        { file: 'img/kaitain01.jpg', label: 'Grande Capitale Imperiale – Vista della Città', seamShift: 0.0 },
-        { file: 'img/kaitain02.jpg', label: 'I Giardini Pensili di Kaitain – Vista Generale', seamShift: 0.0 },
-        { file: 'img/kaitain03.jpg', label: 'La Sala del Trono – Shaddam IV Domina l\'Universo Conosciuto', seamShift: 0.0 },
-        { file: 'img/kaitain04.jpg', label: 'Lo Spazioporto Imperiale – Centro Nevralgico dell\'Impero', seamShift: 0.0 }
       ]
     };
 
@@ -4607,7 +4601,27 @@
         const sorted = [...filtered].sort((a, b) => {
           if (a.id === this.currentSystemId) return -1;
           if (b.id === this.currentSystemId) return 1;
-          return this.calculateLyDistance(current, a) - this.calculateLyDistance(current, b);
+
+          // Prima i sistemi appartenenti all'universo di Dune ([DUNE])
+          const isDuneA = a.category === 'DUNE';
+          const isDuneB = b.category === 'DUNE';
+          if (isDuneA !== isDuneB) {
+            return isDuneA ? -1 : 1;
+          }
+
+          // Estrae il numero di catalogo HR (es. "HR 2326" -> 2326); quelli senza codice HR vanno dopo i numerati
+          const getCatalogNum = (sys) => {
+            const match = (sys.hr || '').match(/\bHR\s*(\d+)\b/i);
+            return match ? parseInt(match[1], 10) : Number.POSITIVE_INFINITY;
+          };
+
+          const numA = getCatalogNum(a);
+          const numB = getCatalogNum(b);
+          if (numA !== numB) {
+            return numA - numB;
+          }
+
+          return a.planet.localeCompare(b.planet, 'it');
         });
 
         select.innerHTML = '';
