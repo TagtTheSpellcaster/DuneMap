@@ -234,7 +234,7 @@
               Mappa Stellare dell'Impero di Dune
             </h1>
             <span class="px-2 py-0.5 rounded-full border border-amberGuild/60 bg-amberDim font-mono text-[10px] font-semibold tracking-wider text-amberGuild">
-              v2.4.1
+              v2.4.2
             </span>
           </div>
           <p class="font-mono text-[10px] tracking-[0.14em] text-amberGuild/90 uppercase">
@@ -1489,10 +1489,10 @@
         { file: 'img/terra04.jpg', label: 'Altopiano Settentrionale — Orizzonte della Culla Umana', seamShift: 0.0 }
       ],
       kaitain: [
-        { file: 'img/kaitain01.jpg', label: 'Grande Capitale Imperiale – Vista della Città', seamShift: 0.0 },
-        { file: 'img/kaitain02.jpg', label: 'I Giardini Pensili di Kaitain – Vista Generale', seamShift: 0.0 },
-        { file: 'img/kaitain03.jpg', label: 'La Sala del Trono – Shaddam IV Domina l\'Universo Conosciuto', seamShift: 0.0 },
-        { file: 'img/kaitain04.jpg', label: 'Lo Spazioporto Imperiale – Centro Nevralgico dell\'Impero', seamShift: 0.0 }
+        { file: 'img/kaitain01.jpg', label: 'Palazzo Imperiale — Giardini e Terrazze del Trono del Leone d\'Oro', seamShift: 0.0 },
+        { file: 'img/kaitain02.jpg', label: 'Viale delle Cerimonie — Colonnato della Corte Corrino', seamShift: 0.0 },
+        { file: 'img/kaitain03.jpg', label: 'Distretto Diplomatico — Cupole del Landsraad', seamShift: 0.0 },
+        { file: 'img/kaitain04.jpg', label: 'Baia Orbitale — Specchi Climatici e Porto Imperiale', seamShift: 0.0 }
       ]
     };
 
@@ -4741,7 +4741,7 @@
         } else {
           jumpBtn.disabled = false;
           const estTime = this.calculateLogJumpDuration(jumpDist);
-          jumpText.textContent = `ESEGUI SALTO VERSO ${cleanTargetName} (${estTime.toFixed(1)}s)`;
+          jumpText.textContent = `ESEGUI SALTO VERSO ${cleanTargetName} — ${jumpDist.toFixed(1)} AL (${estTime.toFixed(1)}s)`;
         }
       }
 
