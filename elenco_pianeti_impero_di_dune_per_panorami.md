@@ -10,10 +10,10 @@ Per ciascuno dei **22 sistemi dell'Impero di Dune** presenti in `dune_star_map.h
 | 4 | **Kaitain** | `kaitain` | `img/kaitain01.jpg` | **Completato (4 scene)** | Capitale imperiale sfarzosa, architetture monumentali in marmo e oro, giardini curati, cielo limpido regolato dai satelliti climatici. |
 | 5 | **Salusa Secundus** | `salusa_secundus` | `img/salusa_secundus01.jpg` | **Completato (3 scene)** | Landa desolata e radioattiva battuta da tempeste di sabbia e fulmini, rocce vetrificate, cielo ocra-ambrato ostile. |
 | 6 | **Ix** | `ix` | `img/ix01.jpg` | **Completato (3 scene)** | Immense caverne tecnocratiche sotterranee illuminati da luci ciano/industriali oppure vette montuose innevate con ingressi monumentali. |
-| 7 | **Richese** | `richese` | `img/richese01.jpg` | Da creare | Pianeta temperato con complessi di ricerca tecnologica, cupole geodetiche e cielo attraversato dal riflesso degli specchi orbitali. |
-| 8 | **Wallach IX** | `wallach_ix` | `img/wallach_ix01.jpg` | Da creare | Altopiani ventosi, steppe temperate, monasteri e architetture austere della Scuola Madre Bene Gesserit sotto un cielo azzurro freddo. |
+| 7 | **Richese** | `richese` | `img/richese01.jpg` | **Completato (4 scene)** | Pianeta temperato con complessi di ricerca tecnologica, cupole geodetiche e cielo attraversato dal riflesso degli specchi orbitali. |
+| 8 | **Wallach IX** | `wallach_ix` | `img/wallach_ix01.jpg` | **Completato (4 scene)** | Altopiani ventosi, steppe temperate, monasteri e architetture austere della Scuola Madre Bene Gesserit sotto un cielo azzurro freddo. |
 | 9 | **Tleilax** | `tleilax` | `img/tleilax01.jpg` | **Completato (3 scene)** | Città labirintiche avvolte nella nebbia perenne (Bandalong), strutture organiche-biotecnologiche e cielo grigio-violaceo ovattato. |
-| 10 | **Lankiveil** | `lankiveil` | `img/lankiveil01.jpg` | Da creare | Fiordi ghiacciati, catene montuose innevate, mari artici agitati e cielo boreale pallido. |
+| 10 | **Lankiveil** | `lankiveil` | `img/lankiveil01.jpg` | **Completato (4 scene)** | Fiordi ghiacciati, catene montuose innevate, mari artici agitati e cielo boreale pallido. |
 | 11 | **Ginaz** | `ginaz` | `img/ginaz01.jpg` | Da creare | Arcipelago tropicale con isole lussureggianti, lagune turchesi, scogliere vulcaniche e padiglioni d'addestramento dei Maestri di Spada. |
 | 12 | **Tupile** | `tupile` | `img/tupile01.jpg` | Da creare | Valli alpine isolate e serene, residenze-santuario nascoste tra picchi nebbiosi illuminati dalla luce rossastra di una nana rossa. |
 | 13 | **Bela Tegeuse** | `bela_tegeuse` | `img/bela_tegeuse01.jpg` | Da creare | Pianure aride e altopiani rocciosi battuti dal vento con antichi accampamenti nomadi Zensunni e cielo giallo-dorato. |
