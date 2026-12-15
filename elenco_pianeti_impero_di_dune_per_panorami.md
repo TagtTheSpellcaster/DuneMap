@@ -16,11 +16,11 @@ Per ciascuno dei **22 sistemi dell'Impero di Dune** presenti in `dune_star_map.h
 | 10 | **Lankiveil** | `lankiveil` | `img/lankiveil01.jpg` | **Completato (4 scene)** | Fiordi ghiacciati, catene montuose innevate, mari artici agitati e cielo boreale pallido. |
 | 11 | **Ginaz** | `ginaz` | `img/ginaz01.jpg` | **Completato (3 scene)** | Arcipelago tropicale con isole lussureggianti, lagune turchesi, scogliere vulcaniche e padiglioni d'addestramento dei Maestri di Spada. |
 | 12 | **Tupile** | `tupile` | `img/tupile01.jpg` | **Completato (3 scene)** | Valli alpine isolate e serene, residenze-santuario nascoste tra picchi nebbiosi illuminati dalla luce rossastra di una nana rossa. |
-| 13 | **Bela Tegeuse** | `bela_tegeuse` | `img/bela_tegeuse01.jpg` | Da creare | Pianure aride e altopiani rocciosi battuti dal vento con antichi accampamenti nomadi Zensunni e cielo giallo-dorato. |
+| 13 | **Bela Tegeuse** | `bela_tegeuse` | `img/bela_tegeuse01.jpg` | **Completato (3 scene)** | Pianure aride e altopiani rocciosi battuti dal vento con antichi accampamenti nomadi Zensunni e cielo giallo-dorato. |
 | 14 | **Rossak** | `rossak` | `img/rossak01.jpg` | **Completato (3 scene)** | Giungla bioluminescente fitta e paludosa, flora esotica tossica, vapori verdastri e luce filtrata dalla volta arborea. |
-| 15 | **Harmonthep** | `harmonthep` | `img/harmonthep01.jpg` | Da creare | Pianeta roccioso e ventoso ai margini del sistema di Delta Pavonis, altipiani brulli e orizzonte ampio. |
-| 16 | **Parmentier** | `parmentier` | `img/parmentier01.jpg` | Da creare | Distese agricole fertili, campi coltivati a perdita d'occhio, canali d'irrigazione e cielo dorato di classe solare. |
-| 17 | **Poritrin** | `poritrin` | `img/poritrin01.jpg` | Da creare | Pianeta dal clima mite con colline dolci, antichi laboratori sperimentali e cielo luminoso bianco-giallo. |
+| 15 | **Harmonthep** | `harmonthep` | `img/harmonthep01.jpg` | **Completato (3 scene)** | Pianeta roccioso e ventoso ai margini del sistema di Delta Pavonis, altipiani brulli e orizzonte ampio. |
+| 16 | **Parmentier** | `parmentier` | `img/parmentier01.jpg` | **Completato (3 scene)** | Distese agricole fertili, campi coltivati a perdita d'occhio, canali d'irrigazione e cielo dorato di classe solare. |
+| 17 | **Poritrin** | `poritrin` | `img/poritrin01.jpg` | **Completato (3 scene)** | Pianeta dal clima mite con colline dolci, antichi laboratori sperimentali e cielo luminoso bianco-giallo. |
 | 18 | **Ecaz** | `ecaz` | `img/ecaz01.jpg` | Da creare | Foreste monumentali con alberi colossali dalle forme scultoree, radure luminose e cielo ambrato-arancio (luce di Alpha Centauri B). |
 | 19 | **Grumman** | `grumman` | `img/grumman01.jpg` | Da creare | Fortezze militari su altopiani rocciosi, terre brulle e cieli ramati tipici di una stella di classe K. |
 | 20 | **Buzzell** | `buzzell` | `img/buzzell01.jpg` | Da creare | Distesa oceanica quasi infinita con pochi scogli affioranti, mare profondissimo e orizzonte marino a 360° sotto un cielo azzurro intenso. |
