@@ -1457,7 +1457,7 @@
     /**
      * REGISTRO PANORAMI PLANETARI EQUIRETTANGOLARI (360° x 180°)
      * Predisposto per ospitare un numero variabile di siti di atterraggio per ciascun pianeta
-     * nella sottocartella webp/ (es. webp/arrakis01.jpg, webp/arrakis02.jpg, ...).
+     * nella sottocartella webp/ (es. webp/arrakis01.webp, webp/arrakis02.webp, ...).
      * Parametro opzionale per singolo panorama:
      * - seamShift: spostamento ciclico orizzontale puro (0.0..1.0 della larghezza, oppure > 1 in pixel)
      */
@@ -1539,14 +1539,14 @@
         { file: 'webp/harmonthep01.webp', label: 'Il Grande Fiume – Rovine di antichi paesi e terrazzamenti', seamShift: 0.0 }
       ],
       parmentier: [
-        { file: 'webp/parmentier01.jpg', label: 'Spazioporto — Centro di scambio di beni agricoli con l\'Imperium', seamShift: 0.0 },
+        { file: 'webp/parmentier01.webp', label: 'Spazioporto — Centro di scambio di beni agricoli con l\'Imperium', seamShift: 0.0 },
         { file: 'webp/parmentier02.webp', label: 'I canali della fertilità – Una rete di canali d\'irrigazione', seamShift: 0.0 },
-        { file: 'webp/parmentier03.jpg', label: 'Tenuta agricola — Una grande proprietà feudale immersa nelle coltivazioni', seamShift: 0.0 }
+        { file: 'webp/parmentier03.webp', label: 'Tenuta agricola — Una grande proprietà feudale immersa nelle coltivazioni', seamShift: 0.0 }
       ],
       poritrin: [
         { file: 'webp/poritrin01.webp', label: 'L\'osservatorio degli antichi — Complesso di torri scientifiche e piattaforme di osservazione ', seamShift: 0.0 },
-        { file: 'webp/poritrin02.jpg', label: 'Laboratorio delle Origini – Antico complesso sperimentale costruito in pietra chiara', seamShift: 0.0 },
-        { file: 'webp/poritrin03.jpg', label: 'Il lago delle sorgenti — Bacino naturale alimentato da sorgenti e cascate', seamShift: 0.0 }
+        { file: 'webp/poritrin02.webp', label: 'Laboratorio delle Origini – Antico complesso sperimentale costruito in pietra chiara', seamShift: 0.0 },
+        { file: 'webp/poritrin03.webp', label: 'Il lago delle sorgenti — Bacino naturale alimentato da sorgenti e cascate', seamShift: 0.0 }
       ],
      grumman: [
         { file: 'webp/grumman01.webp', label: 'I Bastioni della Cittadela — Complesso difensivo di Casa Moritani', seamShift: 0.0 }
@@ -3937,7 +3937,7 @@
         const sys = STAR_SYSTEMS_MAP.get(sysId);
         const cleanName = sys ? sys.planet.split(' (')[0].split(' [')[0] : sysId;
         return [{
-          file: `webp/${sysId}01.jpg`,
+          file: `webp/${sysId}01.webp`,
           label: `${cleanName} — Settore di Atterraggio 01`,
           seamShift: 0.0
         }];
